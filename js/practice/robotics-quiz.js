@@ -1,6 +1,6 @@
 /**
  * TECHNOVA / practice/robotics-quiz.js
- * Викторина по робототехнике, минимум 10 вопросов (реализуется в P1).
+ * Викторина по робототехнике на базе общего движка quiz.js.
  * Точка монтирования: [data-practice="robotics-quiz"].
  */
 (function () {
@@ -8,7 +8,11 @@
 
   window.TechnovaPractice = window.TechnovaPractice || {};
   window.TechnovaPractice.roboticsQuiz = function (root) {
-    if (!root) return;
-    // TODO(P1): вопросы из TechnovaQuestions.robotics, баллы, объяснения.
+    if (!root || !window.TechnovaPractice.createQuiz) return;
+    var questions = (window.TechnovaQuestions && window.TechnovaQuestions.robotics) || [];
+    return window.TechnovaPractice.createQuiz(root, {
+      questions: questions,
+      storageKey: "robotics-quiz"
+    });
   };
 })();

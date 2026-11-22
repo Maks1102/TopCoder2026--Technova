@@ -22,6 +22,16 @@
   <script src="js/components.js" defer></script><script src="js/navigation.js" defer></script>
   <script src="data/search-index.js" defer></script><script src="js/search.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="data/questions.js" defer></script>
+  <script src="data/tasks.js" defer></script>
+  <script src="js/practice/quiz.js" defer></script>
+  <script src="js/practice/binary.js" defer></script>
+  <script src="js/practice/python-quiz.js" defer></script>
+  <script src="js/practice/robotics-quiz.js" defer></script>
+  <script src="js/practice/logic.js" defer></script>
+  <script src="js/practice/algorithm.js" defer></script>
+  <script src="js/practice/progress.js" defer></script>
+  <script src="js/practice/init.js" defer></script>
   <script src="js/reveal.js" defer></script>
 </head>
 <body>
@@ -37,21 +47,58 @@
       <div class="container">
         <p class="eyebrow">Интерактив / Lab</p>
         <h1>Знания в действии</h1>
-        <p class="page-head__lead">Проверь себя: перевод чисел, тесты, викторины и задачи на логику.</p>
+        <p class="page-head__lead">Проверь себя: переводи числа, решай тесты и задачи. Результаты сохраняются в браузере после перезагрузки страницы.</p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Доступные тренажёры</h2><p>Результаты сохраняются в браузере после перезагрузки страницы.</p></div>
-        <div class="grid grid--2">
-          <article class="card reveal card--interactive" id="binary"><span class="card__index">01 / BINARY</span><h3 class="card__title">Перевод чисел</h3><p class="card__text">Десятичное число → двоичная система с пошаговым объяснением.</p><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal card--interactive" id="python-quiz"><span class="card__index">02 / PYTHON</span><h3 class="card__title">Тест по Python</h3><p class="card__text">Минимум 10 вопросов с объяснением ошибок.</p><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal card--interactive" id="robotics-quiz"><span class="card__index">03 / ROBOTICS</span><h3 class="card__title">Викторина по робототехнике</h3><p class="card__text">Датчики, микроконтроллеры и исполнительные устройства.</p><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal card--interactive" id="logic"><span class="card__index">04 / LOGIC</span><h3 class="card__title">Логические задачи</h3><p class="card__text">Минимум 5 задач с подсказками и разбором решения.</p><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal card--interactive" id="debug"><span class="card__index">05 / DEBUG</span><h3 class="card__title">Найди ошибку в алгоритме</h3><p class="card__text">Логические и синтаксические ошибки во фрагментах кода.</p><span class="level level--advanced">Продвинутый</span></article>
+
+    <div class="container section">
+      <div class="practice-progress progress" data-practice-progress aria-label="Прогресс практикума"></div>
+
+      <section class="tool" id="binary">
+        <div class="tool__head">
+          <div><span class="card__index">01 / BINARY</span><h2>Перевод чисел</h2></div>
+          <span class="level level--basic">Базовый</span>
         </div>
-      </div>
-    </section>
+        <p>Введи десятичное число от 0 до 1023 — тренажёр переведёт его в двоичную систему и покажет каждый шаг деления на 2.</p>
+        <div class="tool__body" data-practice="binary"></div>
+      </section>
+
+      <section class="tool" id="python-quiz">
+        <div class="tool__head">
+          <div><span class="card__index">02 / PYTHON</span><h2>Тест по Python</h2></div>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <p>12 вопросов по основам языка: переменные, типы данных, условия, циклы и функции. После каждого ответа даётся объяснение.</p>
+        <div class="tool__body" data-practice="python-quiz"></div>
+      </section>
+
+      <section class="tool" id="robotics-quiz">
+        <div class="tool__head">
+          <div><span class="card__index">03 / ROBOTICS</span><h2>Викторина по робототехнике</h2></div>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <p>12 вопросов о датчиках, микроконтроллерах, исполнительных устройствах и принципах работы роботов.</p>
+        <div class="tool__body" data-practice="robotics-quiz"></div>
+      </section>
+
+      <section class="tool" id="logic">
+        <div class="tool__head">
+          <div><span class="card__index">04 / LOGIC</span><h2>Логические задачи</h2></div>
+          <span class="level level--advanced">Продвинутый</span>
+        </div>
+        <p>Пять задач на внимание и логику. Если застрянешь — открой подсказку, а после проверки прочитай разбор решения.</p>
+        <div class="tool__body" data-practice="logic"></div>
+      </section>
+
+      <section class="tool" id="debug">
+        <div class="tool__head">
+          <div><span class="card__index">05 / DEBUG</span><h2>Найди ошибку в алгоритме</h2></div>
+          <span class="level level--advanced">Продвинутый</span>
+        </div>
+        <p>Четыре фрагмента кода и псевдокода с ошибками. Определи проблему, проверь себя и изучи исправление.</p>
+        <div class="tool__body" data-practice="algorithm"></div>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

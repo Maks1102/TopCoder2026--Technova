@@ -1,6 +1,6 @@
 /**
  * TECHNOVA / practice/python-quiz.js
- * Тест по Python, минимум 10 вопросов (реализуется в P1).
+ * Тест по Python на базе общего движка quiz.js.
  * Точка монтирования: [data-practice="python-quiz"].
  */
 (function () {
@@ -8,7 +8,11 @@
 
   window.TechnovaPractice = window.TechnovaPractice || {};
   window.TechnovaPractice.pythonQuiz = function (root) {
-    if (!root) return;
-    // TODO(P1): вопросы из TechnovaQuestions.python, баллы, объяснения, LocalStorage.
+    if (!root || !window.TechnovaPractice.createQuiz) return;
+    var questions = (window.TechnovaQuestions && window.TechnovaQuestions.python) || [];
+    return window.TechnovaPractice.createQuiz(root, {
+      questions: questions,
+      storageKey: "python-quiz"
+    });
   };
 })();
