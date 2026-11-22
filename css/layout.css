@@ -16,7 +16,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid transparent;
   transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
