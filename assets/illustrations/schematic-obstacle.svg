@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t d">
+  <title id="t">Структура автономного робота</title>
+  <desc id="d">Ультразвуковой датчик передаёт расстояние контроллеру, контроллер через драйвер управляет двумя двигателями.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#DCD9D0" stroke-width="1" opacity=".7"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#D47A42"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="639" height="359" rx="14" fill="#F4F2EC" stroke="#DCD9D0"/>
+  <rect x="1" y="1" width="638" height="358" rx="14" fill="url(#grid)"/>
+  <text x="28" y="36" font-family="monospace" font-size="12" letter-spacing="2" fill="#2857A4">SYSTEM / OBSTACLE AVOIDANCE</text>
+  <path d="M28 46h210" stroke="#D47A42" stroke-width="2"/>
+
+  <!-- Датчик -->
+  <rect x="28" y="90" width="150" height="120" rx="10" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+  <text x="44" y="114" font-family="monospace" font-size="10" fill="#2857A4">SENSOR</text>
+  <circle cx="103" cy="156" r="22" fill="#E8EEF8" stroke="#2857A4" stroke-width="2"/>
+  <circle cx="95" cy="156" r="5" fill="#2857A4"/><circle cx="112" cy="156" r="5" fill="#2857A4"/>
+  <g fill="none" stroke="#D47A42" stroke-width="2"><path d="M136 144a20 20 0 0 1 0 24"/><path d="M146 136a32 32 0 0 1 0 40"/></g>
+  <text x="44" y="196" font-family="monospace" font-size="9" fill="#747A80">РАССТОЯНИЕ, СМ</text>
+
+  <!-- Контроллер -->
+  <rect x="248" y="90" width="150" height="120" rx="10" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+  <text x="264" y="114" font-family="monospace" font-size="10" fill="#2857A4">CONTROLLER</text>
+  <rect x="264" y="128" width="118" height="44" rx="4" fill="#1D427F"/>
+  <text x="274" y="146" font-family="monospace" font-size="10" fill="#729BE0">if dist &lt; 30:</text>
+  <text x="274" y="162" font-family="monospace" font-size="10" fill="#729BE0">turn();</text>
+  <text x="264" y="196" font-family="monospace" font-size="9" fill="#747A80">РЕШЕНИЕ</text>
+
+  <!-- Драйвер -->
+  <rect x="468" y="90" width="144" height="120" rx="10" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+  <text x="484" y="114" font-family="monospace" font-size="10" fill="#2857A4">DRIVER</text>
+  <rect x="484" y="130" width="112" height="36" rx="4" fill="#E8EEF8" stroke="#2857A4" stroke-width="2"/>
+  <text x="500" y="153" font-family="monospace" font-size="10" fill="#2857A4">MOTOR SHIELD</text>
+  <text x="484" y="196" font-family="monospace" font-size="9" fill="#747A80">УСИЛИТЕЛЬ ТОКА</text>
+
+  <!-- Стрелки -->
+  <g fill="none" stroke="#D47A42" stroke-width="2.5" marker-end="url(#arr)">
+    <path d="M180 150h64"/><path d="M400 150h64"/>
+  </g>
+  <g fill="#747A80" font-family="monospace" font-size="9">
+    <text x="184" y="140">ДАННЫЕ</text><text x="404" y="140">КОМАНДА</text>
+  </g>
+
+  <!-- Двигатели -->
+  <g>
+    <circle cx="520" cy="276" r="26" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+    <circle cx="592" cy="276" r="26" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+    <text x="512" y="282" font-family="monospace" font-size="16" fill="#D47A42">M1</text>
+    <text x="584" y="282" font-family="monospace" font-size="16" fill="#D47A42">M2</text>
+    <path d="M520 212v36M592 212v36" stroke="#2857A4" stroke-width="3"/>
+  </g>
+
+  <text x="28" y="258" font-family="monospace" font-size="13" fill="#2857A4">ИЗМЕРИТЬ → РЕШИТЬ → ДЕЙСТВОВАТЬ</text>
+  <text x="28" y="282" font-family="monospace" font-size="10" fill="#747A80">Этот цикл повторяется много раз в секунду — так робот кажется «живым».</text>
+  <path d="M28 322h584" stroke="#DCD9D0"/>
+  <text x="28" y="340" font-family="monospace" font-size="11" fill="#747A80">FIG. 04 — КОНТУР УПРАВЛЕНИЯ АВТОНОМНОГО РОБОТА</text>
+</svg>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Робототехника — TECHNOVA</title>
-  <meta name="description" content="От идеи до работающего механизма: микроконтроллеры, датчики, исполнительные устройства и Arduino.">
+  <meta name="description" content="От идеи до работающего механизма: устройство роботов, микроконтроллеры, датчики, Arduino и практические проекты.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Робототехника — TECHNOVA">
   <meta property="og:description" content="От идеи до работающего механизма.">
@@ -37,23 +37,185 @@
       <div class="container">
         <p class="eyebrow">Направление 02 / Mech</p>
         <h1>От идеи до работающего механизма</h1>
-        <p class="page-head__lead">Узнай, как устроены роботы, и собери своё первое устройство.</p>
+        <p class="page-head__lead">Узнай, как устроены роботы, и собери своё первое устройство. Теория, схемы и практические проекты.</p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Программа раздела</h2><p>От устройства робота до автономных систем.</p></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Что такое робототехника?</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal" id="sensors"><span class="card__index">02</span><h3 class="card__title">Устройство роботов</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Микроконтроллеры</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal" id="components"><span class="card__index">04</span><h3 class="card__title">Датчики и исполнительные устройства</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Основы Arduino</h3><span class="level level--advanced">Продвинутый</span><a class="card__link" href="pages/arduino.html">Открыть материал →</a></article>
-          <article class="card reveal"><span class="card__index">06</span><h3 class="card__title">Автономные роботы</h3><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal"><span class="card__index">07</span><h3 class="card__title">Практические проекты</h3><span class="level level--advanced">Продвинутый</span><a class="card__link" href="practice.html">Перейти в практикум →</a></article>
+
+    <div class="container">
+      <nav class="lesson-nav" aria-label="Содержание раздела">
+        <a href="#intro">Введение</a><a href="#device">Устройство</a><a href="#controllers">Контроллеры</a>
+        <a href="#sensors">Датчики</a><a href="#components">Приводы</a><a href="#arduino">Arduino</a>
+        <a href="#autonomous">Автономность</a><a href="#projects">Проекты</a>
+      </nav>
+
+      <section class="lesson reveal" id="intro">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Что такое робототехника?</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Робототехника</strong> — это проектирование, сборка и программирование машин, которые способны выполнять задачи вместо человека. Роботы работают на заводах, помогают врачам, исследуют космос и учат детей программированию.</p>
+          <p>Это междисциплинарная область: здесь встречаются механика, электроника и информатика. Поэтому робототехника учит не только писать код, но и понимать, как код связан с реальным миром.</p>
         </div>
-      </div>
-    </section>
+        <div class="note">
+          <p class="note__title">Примеры рядом</p>
+          <p>Пылесос-робот, беспилотник, автоматическая дверь в торговом центре — всё это роботизированные системы с датчиками и управлением.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="device">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Устройство робота</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p>Любого робота можно разложить на пять частей. <strong>Механическая основа</strong> — рама и колёса. <strong>Датчики</strong> собирают информацию об окружающем мире. <strong>Контроллер</strong> принимает решения. <strong>Исполнительные устройства</strong> превращают команды в движение. <strong>Источник питания</strong> даёт энергию всем системам.</p>
+        </div>
+        <div class="flow" aria-label="Структура робота">
+          <span class="flow__step">ДАТЧИКИ</span><span class="flow__arrow">→</span>
+          <span class="flow__step">КОНТРОЛЛЕР</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ПРИВОДЫ</span>
+        </div>
+        <p>Связь между частями двусторонняя: контроллер не только отдаёт команды приводам, но и получает от них данные, например скорость вращения колёс.</p>
+        <details class="exercise">
+          <summary>Практическое задание — разбери робота</summary>
+          <p>Найди в комнате устройство с датчиками (например, робот-пылесос). Определи, какие у него датчики, что является приводом и где находится контроллер. Запиши 5 наблюдений.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="controllers">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Микроконтроллеры</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Микроконтроллер</strong> — это маленький компьютер на одной микросхеме: процессор, память и входы-выходы. Он выполняет записанную программу и управляет устройствами в реальном времени.</p>
+          <p>Входами-выходами называют контакты (пины). <strong>Цифровые</strong> пины понимают только два состояния: высокий уровень (HIGH, примерно 5 В) и низкий (LOW, 0 В). <strong>Аналоговые</strong> пины измеряют значение в диапазоне, например от 0 до 1023.</p>
+        </div>
+        <div class="note">
+          <p class="note__title">Важно понимать</p>
+          <p>Пин микроконтроллера может отдать лишь небольшой ток — примерно 20–40 мА. Этого хватает для светодиода, но не для мотора. Для двигателей нужен драйвер — усилитель тока.</p>
+        </div>
+        <p>Популярные платформы для начала: Arduino Uno, ESP32 и micro:bit. Они отличаются мощностью, количеством пинов и встроенными модулями Wi-Fi или Bluetooth.</p>
+      </section>
+
+      <section class="lesson reveal" id="sensors">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Датчики</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Датчик</strong> превращает физическое явление в электрический сигнал, который понимает контроллер. Выбирая датчик, смотри, что именно он измеряет и в каком виде отдаёт данные.</p>
+          <table>
+            <thead><tr><th>Датчик</th><th>Что измеряет</th><th>Принцип</th></tr></thead>
+            <tbody>
+              <tr><td>Ультразвуковой</td><td>Расстояние</td><td>Посылает импульс и меряет время его возврата — как эхолокатор.</td></tr>
+              <tr><td>Инфракрасный</td><td>Наличие предмета</td><td>Ловит отражённый невидимый свет.</td></tr>
+              <tr><td>Фоторезистор</td><td>Освещённость</td><td>Меняет сопротивление в зависимости от света.</td></tr>
+              <tr><td>Концевик</td><td>Нажатие</td><td>Замыкает цепь при механическом контакте.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <p class="note__title">Как беспилотник понимает высоту</p>
+          <p>Он сравнивает показания датчика высоты с заданной величиной и постоянно подкручивает моторы. Это тот же цикл «измерил — решил — выполнил», что и у робота, обходящего препятствия.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — подобери датчик</summary>
+          <p>Для умной теплицы нужно проверять влажность почвы, а для сигнализации — движение. Какие датчики подойдут? Объясни выбор: датчик влажности почвы и датчик движения (PIR).</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="components">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Исполнительные устройства</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Исполнительное устройство</strong> (актуатор) превращает электрический сигнал в действие: движение, свет, звук или нагрев.</p>
+          <ul>
+            <li><strong>Двигатель постоянного тока</strong> — вращает колёса, ему нужен драйвер для управления скоростью и направлением.</li>
+            <li><strong>Серводвигатель</strong> — поворачивает вал на точный угол, удобен для «руки» робота.</li>
+            <li><strong>Шаговый двигатель</strong> — перемещается фиксированными шагами, применяется в 3D-принтерах.</li>
+            <li><strong>Светодиод и реле</strong> — соответственно свет и управление мощной нагрузкой.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <p class="note__title">Почему нужен драйвер</p>
+          <p>Драйвер двигателей получает слабый сигнал от контроллера и включает более мощный ток от отдельного источника. Без него мотор не запустится, а пин может выйти из строя.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="arduino">
+        <div class="lesson__head"><span class="lesson__num">06</span><h2>Основы Arduino</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p>Arduino — это плата с микроконтроллером и удобной средой программирования. Программа для неё называется <strong>скетчем</strong> и состоит из двух обязательных функций:</p>
+          <ul>
+            <li><code>setup()</code> выполняется один раз при включении — там настраивают пины;</li>
+            <li><code>loop()</code> повторяется снова и снова — там работает основная логика.</li>
+          </ul>
+        </div>
+        <figure class="figure reveal">
+          <img src="assets/illustrations/schematic-led.svg" alt="Схема подключения светодиода к пину D13 платы Arduino через резистор 220 Ом" width="640" height="320" loading="lazy">
+          <figcaption class="figure__caption">Рис. 03 — подключение светодиода к пину D13 через резистор 220 Ом</figcaption>
+        </figure>
+        <div class="code-block">
+          <div class="code-block__bar"><span>arduino · мигающий светодиод</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">const int</span> LED_PIN = <span class="tok-num">13</span>;
+
+<span class="tok-kw">void</span> setup() {
+  pinMode(LED_PIN, OUTPUT);
+}
+
+<span class="tok-kw">void</span> loop() {
+  digitalWrite(LED_PIN, HIGH);
+  delay(<span class="tok-num">500</span>);
+  digitalWrite(LED_PIN, LOW);
+  delay(<span class="tok-num">500</span>);
+}</code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Резистор обязателен</p>
+          <p>Резистор на 220 Ом ограничивает ток через светодиод. Подключив его напрямую к пину, можно повредить и светодиод, и плату.</p>
+        </div>
+        <p><a href="pages/arduino.html">Открыть подробный материал об Arduino →</a></p>
+      </section>
+
+      <section class="lesson reveal" id="autonomous">
+        <div class="lesson__head"><span class="lesson__num">07</span><h2>Автономные роботы</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p>Автономный робот сам принимает решения без участия человека. Его работа — это постоянный цикл: <strong>измерить → решить → выполнить</strong>. Чем чаще повторяется цикл, тем естественнее ведёт себя робот.</p>
+        </div>
+        <figure class="figure reveal">
+          <img src="assets/illustrations/schematic-obstacle.svg" alt="Структура автономного робота: датчик расстояния, контроллер, драйвер и два двигателя" width="640" height="360" loading="lazy">
+          <figcaption class="figure__caption">Рис. 04 — контур управления робота, обходящего препятствия</figcaption>
+        </figure>
+        <div class="code-block">
+          <div class="code-block__bar"><span>псевдокод · обход препятствия</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>ПОКА робот включён:
+    distance = ИЗМЕРИТЬ_РАССТОЯНИЕ()
+    ЕСЛИ distance &lt; 30:
+        ПОВЕРНИ_НАЛЕВО(90)
+    ИНАЧЕ:
+        ЕХАТЬ_ВПЕРЁД()</code></pre>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — улучши алгоритм</summary>
+          <p>Что произойдёт, если препятствие слева и справа? Добавь в алгоритм проверку обоих направлений и выбор свободного пути.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="projects">
+        <div class="lesson__head"><span class="lesson__num">08</span><h2>Практические проекты</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p>Выбери проект по силам и собирай его по шагам: сначала схема, затем программа, потом тестирование и улучшения.</p>
+        </div>
+        <dl class="project-spec">
+          <div>
+            <dt>Проект 1 — светодиодный светофор</dt>
+            <dd><strong>Компоненты:</strong> Arduino, три светодиода, резисторы. <strong>Результат:</strong> цвета сменяются по таймеру, как у настоящего светофора.</dd>
+          </div>
+          <div>
+            <dt>Проект 2 — робот, избегающий препятствий</dt>
+            <dd><strong>Компоненты:</strong> плата, ультразвуковой датчик, driver моторов, два колеса. <strong>Результат:</strong> робот меняет направление при приближении к стене.</dd>
+          </div>
+          <div>
+            <dt>Проект 3 — умная система освещения</dt>
+            <dd><strong>Компоненты:</strong> датчик движения, фоторезистор, светодиодный модуль. <strong>Результат:</strong> свет включится только при наличии человека и слабом освещении.</dd>
+          </div>
+          <div>
+            <dt>Как проверять результат</dt>
+            <dd>Проведи 5 экспериментов в разных условиях и запиши, где робот ошибается. Затем измени порог срабатывания и повтори измерения.</dd>
+          </div>
+        </dl>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--primary" href="practice.html#robotics-quiz">Проверить знания викториной</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

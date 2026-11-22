@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Основы Arduino — TECHNOVA</title>
-  <meta name="description" content="Платформа Arduino: входы, выходы и первая программа для микроконтроллера.">
+  <meta name="description" content="Платформа Arduino: структура скетча, пины, подключение светодиода и чтение показаний датчика.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Основы Arduino — TECHNOVA">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -36,23 +36,109 @@
       <div class="container">
         <p class="eyebrow">Учебный материал / Продвинутый</p>
         <h1>Основы Arduino</h1>
-        <p class="page-head__lead">Первые шаги в программировании микроконтроллеров.</p>
+        <p class="page-head__lead">Первые шаги в программировании микроконтроллеров: скетч, пины и простые схемы.</p>
         <p><span class="level level--advanced">Продвинутый</span></p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Содержание материала</h2></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Что такое Arduino</h3></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Пины и подключения</h3></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Структура скетча</h3></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Схема подключения светодиода</h3></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Практический проект</h3></article>
+
+    <div class="container">
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Что такое Arduino</h2></div>
+        <div class="prose">
+          <p>Arduino — это плата с микроконтроллером, разъёмами для подключения проводов и USB-портом для загрузки программы. Плата Uno, с которой обычно начинают, имеет 14 цифровых и 6 аналоговых входов.</p>
+          <p>Программу пишут в бесплатной среде Arduino IDE, затем собирают и загружают в плату через USB. После загрузки плата работает автономно, без компьютера.</p>
         </div>
-        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../robotics.html">Вернуться в раздел</a></p>
-      </div>
-    </section>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Структура скетча</h2></div>
+        <div class="prose">
+          <p>Каждая программа для Arduino содержит две функции. <code>setup()</code> выполняется один раз после включения питания, а <code>loop()</code> повторяется бесконечно, пока плата включена.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>arduino · каркас скетча</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">void</span> setup() {
+  <span class="tok-com">// однократная настройка</span>
+}
+
+<span class="tok-kw">void</span> loop() {
+  <span class="tok-com">// повторяющиеся действия</span>
+}</code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Комментарии</p>
+          <p>Двойная косая черта <code>//</code> задаёт комментарий в одну строку, а пара <code>/* ... */</code> — многострочный комментарий. Комментарии помогают понять код позже.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Пины и их режимы</h2></div>
+        <div class="prose">
+          <p>Перед использованием пин нужно настроить функцией <code>pinMode(номер, режим)</code>. Режим <code>OUTPUT</code> означает, что плата будет управлять нагрузкой, а <code>INPUT</code> — что она будет читать сигнал с датчика.</p>
+          <p>Цифровой пин выдаёт только высокий (<code>HIGH</code>) или низкий (<code>LOW</code>) уровень. Некоторые цифровые пины поддерживают ШИМ — команда <code>analogWrite()</code> позволяет менять яркость светодиода или скорость мотора.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Первая схема: мигающий светодиод</h2></div>
+        <div class="prose">
+          <p>Собери цепь: пин D13 → резистор 220 Ом → светодиод → пин GND. Резистор ограничивает ток и защищает плату и светодиод.</p>
+        </div>
+        <figure class="figure reveal">
+          <img src="../assets/illustrations/schematic-led.svg" alt="Схема подключения светодиода к пину D13 Arduino через резистор" width="640" height="320" loading="lazy">
+          <figcaption class="figure__caption">Рис. 03 — подключение светодиода к D13 через резистор 220 Ом</figcaption>
+        </figure>
+        <div class="code-block">
+          <div class="code-block__bar"><span>arduino · blink</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">const int</span> LED_PIN = <span class="tok-num">13</span>;
+
+<span class="tok-kw">void</span> setup() {
+  pinMode(LED_PIN, OUTPUT);
+}
+
+<span class="tok-kw">void</span> loop() {
+  digitalWrite(LED_PIN, HIGH);
+  delay(<span class="tok-num">500</span>);
+  digitalWrite(LED_PIN, LOW);
+  delay(<span class="tok-num">500</span>);
+}</code></pre>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — измени интервал</summary>
+          <p>Измени программу так, чтобы светодиод горел 200 мс, а был выключен 800 мс. Объясни, что изменилось в заметке для себя.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Чтение датчика</h2></div>
+        <div class="prose">
+          <p>Аналоговый вход возвращает число от 0 до 1023, пропорциональное напряжению на пине. Фоторезистор вместе с постоянным резистором образует делитель напряжения — так плата узнаёт уровень освещённости.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>arduino · чтение A0</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">const int</span> LIGHT_PIN = A0;
+
+<span class="tok-kw">void</span> setup() {
+  Serial.begin(<span class="tok-num">9600</span>);
+}
+
+<span class="tok-kw">void</span> loop() {
+  <span class="tok-kw">int</span> value = analogRead(LIGHT_PIN);
+  Serial.println(value);
+  delay(<span class="tok-num">200</span>);
+}</code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Монитор порта</p>
+          <p>Команда <code>Serial.begin(9600)</code> включает передачу данных в компьютер. Открой «Монитор порта» в Arduino IDE, чтобы видеть показания датчика в реальном времени.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — умный свет</summary>
+          <p>Добавь в скетч условие: если значение с датчика меньше 300, зажигай светодиод на D13, иначе выключай. Это основа проекта «Умная система освещения».</p>
+        </details>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../robotics.html">Вернуться к разделу «Робототехника»</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>
