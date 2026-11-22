@@ -415,3 +415,100 @@
 .tok-str { color: var(--success); }
 .tok-com { color: var(--text-muted); font-style: italic; }
 .tok-num { color: var(--accent-strong); }
+
+/* ---------- Страница «О проекте» ---------- */
+
+.goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  counter-reset: goal;
+}
+
+.goals li {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  counter-increment: goal;
+}
+
+.goals li::before {
+  content: counter(goal, decimal-leading-zero);
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--accent);
+}
+
+.principles {
+  display: grid;
+  gap: var(--space-3);
+  border-left: 2px solid var(--border);
+  padding-left: var(--space-5);
+}
+
+.principles li {
+  position: relative;
+  color: var(--text-muted);
+}
+
+.principles li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-5) - 2px);
+  top: 0.75em;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.tech-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.tech-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-sm);
+}
+
+.tech-list b { font-family: var(--font-mono); color: var(--primary); }
+
+.author-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.author-card__mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .goals,
+  .tech-list { grid-template-columns: 1fr; }
+}
