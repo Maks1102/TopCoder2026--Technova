@@ -10,6 +10,7 @@
   --bg: #F4F2EC;
   --surface: #FFFFFF;
   --surface-alt: #FBF9F4;
+  --surface-sunken: #EFEDE6;
   --primary: #2857A4;
   --primary-strong: #1D427F;
   --primary-soft: #E8EEF8;
@@ -17,7 +18,11 @@
   --text-muted: #747A80;
   --accent: #D47A42;
   --accent-soft: #F8E7D8;
+  --accent-strong: #B45E2A;
+  --on-accent: #1B130D;
   --border: #DCD9D0;
+  --border-strong: #C6C2B7;
+  --grid-line: rgba(40, 87, 164, 0.09);
   --success: #2F7D5B;
   --success-soft: #E4F1EA;
   --danger: #B4453C;
@@ -59,15 +64,20 @@
   --space-9: 4rem;
   --space-10: 5rem;
   --space-11: 7rem;
+  --space-12: 9rem;
 
   /* Раскладка */
   --container: 1200px;
+  --container-wide: 1320px;
+  --container-narrow: 820px;
+  --gutter: var(--space-5);
   --header-h: 72px;
   --z-header: 100;
   --z-overlay: 200;
 
   /* Движение */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 140ms;
   --t: 220ms;
   --t-slow: 420ms;
@@ -79,6 +89,7 @@
   --bg: #171B22;
   --surface: #222833;
   --surface-alt: #1D222B;
+  --surface-sunken: #191E26;
   --primary: #729BE0;
   --primary-strong: #9CB9EE;
   --primary-soft: #26344B;
@@ -86,7 +97,11 @@
   --text-muted: #A4AAB3;
   --accent: #E0955D;
   --accent-soft: #3A2C22;
+  --accent-strong: #F0B183;
+  --on-accent: #171B22;
   --border: #363D49;
+  --border-strong: #4A5361;
+  --grid-line: rgba(114, 155, 224, 0.1);
   --success: #6CC39A;
   --success-soft: #22372E;
   --danger: #E4827A;

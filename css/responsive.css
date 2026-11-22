@@ -4,11 +4,16 @@
 
 /* Large desktop */
 @media (min-width: 1440px) {
-  :root { --container: 1280px; }
+  :root {
+    --container: 1280px;
+    --gutter: var(--space-6);
+  }
 }
 
 /* Desktop / Tablet */
 @media (max-width: 1023px) {
+  :root { --gutter: var(--space-4); }
+
   .nav {
     position: absolute;
     top: 100%;
@@ -19,10 +24,11 @@
     align-items: stretch;
     gap: 0;
     margin: 0;
-    padding: var(--space-3) var(--space-5) var(--space-5);
+    padding: var(--space-3) var(--gutter) var(--space-5);
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow);
+    animation: nav-in var(--t) var(--ease-out);
   }
 
   .nav.is-open { display: flex; }
@@ -35,15 +41,24 @@
 
   .nav__link::after { display: none; }
 
+  .nav__dropdown[open] > summary { border-bottom: 0; }
+
   .nav__dropdown-panel {
     position: static;
     transform: none;
     min-width: 0;
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-3);
+    padding: var(--space-2) 0 var(--space-3);
     border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
     box-shadow: none;
-    background: var(--surface-alt);
+    background: transparent;
+    opacity: 1;
+    visibility: visible;
   }
+
+  .nav__dropdown-panel::before { display: none; }
 
   .nav-toggle { display: inline-grid; }
 
@@ -53,13 +68,13 @@
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .asymmetric { grid-template-columns: 1fr; }
+  .card__media { aspect-ratio: 16 / 9; }
+  .figure--hero { max-width: 480px; margin-inline: auto; }
 }
 
 /* Tablet / Mobile */
 @media (max-width: 767px) {
   :root { --header-h: 64px; }
-
-  .container { width: min(100% - 2 * var(--space-4), var(--container)); }
 
   .section { padding-block: var(--space-8); }
 
@@ -70,11 +85,13 @@
   .logo__text { font-size: 0.95rem; }
 
   .footer__grid { grid-template-columns: 1fr; gap: var(--space-6); }
-
   .footer__bottom { flex-direction: column; }
 
   .page-head__lead,
   .hero__lead { font-size: var(--text-base); }
+
+  .figure--hero { border-radius: var(--radius); }
+  .btn-group .btn { flex: 1 1 100%; }
 }
 
 /* Small mobile */
@@ -83,4 +100,9 @@
   .logo__text { letter-spacing: 0.08em; }
   .btn { width: 100%; }
   .icon-button { width: 38px; height: 38px; }
+}
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }

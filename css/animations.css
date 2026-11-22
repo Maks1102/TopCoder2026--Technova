@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Аккуратные анимации и переходы.
+   Скрытие .reveal включается только когда JS добавил класс .js-reveal,
+   поэтому при отключённом JavaScript весь контент остаётся видимым.
+   ========================================================================== */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 700ms var(--ease-out),
+              transform 700ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Мягкое появление контента при загрузке документа */
+html:not(.js-reveal) .hero__title { animation: rise 700ms var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal,
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .tech-illustration,
+  .hero__title { animation: none; }
+}

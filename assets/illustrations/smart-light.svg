@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+  <title id="t">Схема умной системы освещения</title>
+  <desc id="d">Датчик передаёт сигнал контроллеру, который управляет светодиодной лампой.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#D47A42"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#DCD9D0" stroke-width="1" opacity=".7"/>
+    </pattern>
+  </defs>
+
+  <rect x=".5" y=".5" width="639" height="399" rx="16" fill="#F4F2EC" stroke="#DCD9D0"/>
+  <rect x="1" y="1" width="638" height="398" rx="16" fill="url(#grid)"/>
+  <text x="32" y="40" font-family="monospace" font-size="13" letter-spacing="3" fill="#2857A4">PROJECT / SMART LIGHT</text>
+  <path d="M32 52h150" stroke="#D47A42" stroke-width="2"/>
+
+  <!-- Датчик -->
+  <g>
+    <rect x="40" y="130" width="140" height="120" rx="10" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+    <text x="56" y="156" font-family="monospace" font-size="11" fill="#2857A4">SENSOR</text>
+    <circle cx="110" cy="206" r="24" fill="#E8EEF8" stroke="#2857A4" stroke-width="2"/>
+    <circle cx="110" cy="206" r="7" fill="#D47A42"/>
+    <g fill="none" stroke="#D47A42" stroke-width="2">
+      <path d="M146 188a26 26 0 0 1 0 36"/>
+      <path d="M156 178a40 40 0 0 1 0 56"/>
+    </g>
+    <text x="56" y="238" font-family="monospace" font-size="9" fill="#747A80">ДВИЖЕНИЕ / СВЕТ</text>
+  </g>
+
+  <!-- Контроллер -->
+  <g>
+    <rect x="250" y="110" width="150" height="160" rx="10" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+    <text x="268" y="138" font-family="monospace" font-size="11" fill="#2857A4">CONTROLLER</text>
+    <rect x="268" y="154" width="114" height="56" rx="4" fill="#1D427F"/>
+    <g fill="#729BE0" font-family="monospace" font-size="10">
+      <text x="280" y="174">if (lux &lt; 300)</text>
+      <text x="280" y="192">light.on();</text>
+    </g>
+    <g fill="#D47A42">
+      <circle cx="274" cy="236" r="5"/><circle cx="294" cy="236" r="5"/><circle cx="314" cy="236" r="5"/>
+    </g>
+    <text x="268" y="258" font-family="monospace" font-size="9" fill="#747A80">МИКРОКОНТРОЛЛЕР</text>
+  </g>
+
+  <!-- Лампа -->
+  <g>
+    <rect x="462" y="118" width="140" height="145" rx="10" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+    <text x="480" y="144" font-family="monospace" font-size="11" fill="#2857A4">LED / OUTPUT</text>
+    <path d="M532 160v26" stroke="#2857A4" stroke-width="4"/>
+    <path d="M498 186h68l16 40h-100z" fill="#F8E7D8" stroke="#D47A42" stroke-width="3"/>
+    <path d="M496 226h72" stroke="#D47A42" stroke-width="4"/>
+    <g stroke="#D47A42" stroke-width="2" fill="none">
+      <path d="M512 244v18M532 244v18M552 244v18"/>
+    </g>
+    <text x="480" y="290" font-family="monospace" font-size="9" fill="#747A80">СВЕТОДИОДНЫЙ МОДУЛЬ</text>
+  </g>
+
+  <!-- Сигнальные линии -->
+  <g fill="none" stroke="#D47A42" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M182 190h62"/>
+    <path d="M402 190h54"/>
+  </g>
+  <g fill="#747A80" font-family="monospace" font-size="10">
+    <text x="190" y="180">СИГНАЛ</text>
+    <text x="412" y="180">КОМАНДА</text>
+  </g>
+
+  <path d="M32 340h576" stroke="#DCD9D0"/>
+  <text x="32" y="364" font-family="monospace" font-size="11" fill="#747A80">РЕЗУЛЬТАТ: свет включается только тогда, когда нужно</text>
+  <text x="540" y="364" font-family="monospace" font-size="11" fill="#747A80">FIG. 02</text>
+</svg>

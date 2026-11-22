@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-labelledby="t">
+  <title id="t">Иллюстрация: нейронная сеть</title>
+  <rect x=".5" y=".5" width="239" height="179" rx="10" fill="#F4F2EC" stroke="#DCD9D0"/>
+  <g stroke="#DCD9D0" stroke-width="1">
+    <path d="M0 36h240M0 72h240M0 108h240M0 144h240M48 0v180M96 0v180M144 0v180M192 0v180"/>
+  </g>
+  <!-- Связи -->
+  <g stroke="#2857A4" stroke-width="1.5" opacity=".65" fill="none">
+    <path d="M52 42L120 56M52 42L120 90M52 42L120 124"/>
+    <path d="M52 90L120 56M52 90L120 90M52 90L120 124"/>
+    <path d="M52 138L120 56M52 138L120 90M52 138L120 124"/>
+    <path d="M120 56L188 74M120 90L188 74M120 124L188 74"/>
+  </g>
+  <!-- Активный путь -->
+  <path d="M52 90L120 90L188 74" fill="none" stroke="#D47A42" stroke-width="2.5"/>
+  <!-- Слои нейронов -->
+  <g fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5">
+    <circle cx="52" cy="42" r="9"/><circle cx="52" cy="90" r="9"/><circle cx="52" cy="138" r="9"/>
+    <circle cx="120" cy="56" r="9"/><circle cx="120" cy="90" r="9"/><circle cx="120" cy="124" r="9"/>
+  </g>
+  <circle cx="188" cy="74" r="12" fill="#D47A42"/>
+  <g font-family="monospace" font-size="9" fill="#747A80" text-anchor="middle">
+    <text x="52" y="166">INPUT</text>
+    <text x="120" y="166">HIDDEN</text>
+    <text x="188" y="166">OUTPUT</text>
+  </g>
+  <text x="14" y="24" font-family="monospace" font-size="10" letter-spacing="2" fill="#2857A4">NEURAL NET / 03</text>
+</svg>

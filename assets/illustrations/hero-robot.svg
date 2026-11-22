@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Лабораторный робот-манипулятор</title>
+  <desc id="desc">Техническая иллюстрация роботизированной руки с датчиками на лабораторном стенде.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#DCD9D0" stroke-width="1" opacity=".65"/>
+    </pattern>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2857A4"/>
+      <stop offset="1" stop-color="#1D427F"/>
+    </linearGradient>
+  </defs>
+
+  <rect x=".5" y=".5" width="639" height="799" rx="20" fill="#F4F2EC" stroke="#DCD9D0"/>
+  <rect x="1" y="1" width="638" height="798" rx="20" fill="url(#grid)"/>
+
+  <!-- Угловые метки -->
+  <g stroke="#2857A4" stroke-width="2" fill="none" opacity=".7">
+    <path d="M32 60V32h28M580 32h28v28M32 740v28h28M608 740v28h-28"/>
+  </g>
+
+  <!-- Заголовок пластины -->
+  <text x="40" y="72" font-family="monospace" font-size="15" letter-spacing="3" fill="#2857A4">TECHNOVA / LAB 01</text>
+  <text x="40" y="96" font-family="monospace" font-size="11" letter-spacing="2" fill="#747A80">ROBOTIC MANIPULATOR · SCHEMATIC</text>
+  <path d="M40 110h220" stroke="#D47A42" stroke-width="2"/>
+
+  <!-- Правая размерная линия -->
+  <g stroke="#747A80" stroke-width="1" fill="none">
+    <path d="M600 180v470"/>
+    <path d="M592 180h16M592 650h16"/>
+    <path d="M596 188l4-8 4 8M596 642l4 8 4-8"/>
+  </g>
+  <text x="588" y="420" font-family="monospace" font-size="11" fill="#747A80" transform="rotate(-90 588 420)">470 MM / WORK ZONE</text>
+
+  <!-- Основание стенда -->
+  <g>
+    <rect x="140" y="690" width="350" height="26" rx="4" fill="#C6C2B7"/>
+    <rect x="175" y="668" width="280" height="22" rx="3" fill="#DCD9D0"/>
+    <g stroke="#A9A69E" stroke-width="1">
+      <path d="M160 690l14 26M190 690l14 26M220 690l14 26M250 690l14 26M280 690l14 26M310 690l14 26M340 690l14 26M370 690l14 26M400 690l14 26M430 690l14 26M460 690l14 26"/>
+    </g>
+    <circle cx="315" cy="680" r="30" fill="#FFFFFF" stroke="#2857A4" stroke-width="4"/>
+    <circle cx="315" cy="680" r="10" fill="#D47A42"/>
+    <text x="205" y="735" font-family="monospace" font-size="11" letter-spacing="2" fill="#747A80">BASE / SERVO A1</text>
+  </g>
+
+  <!-- Рука-манипулятор -->
+  <g fill="none" stroke="url(#arm)" stroke-linecap="round">
+    <path d="M315 680L352 512" stroke-width="30"/>
+    <path d="M352 512L262 372" stroke-width="26"/>
+    <path d="M262 372L402 292" stroke-width="20"/>
+  </g>
+  <g fill="none" stroke="#E8EEF8" stroke-width="8" stroke-linecap="round" opacity=".8">
+    <path d="M315 680L352 512"/>
+    <path d="M352 512L262 372"/>
+    <path d="M262 372L402 292"/>
+  </g>
+
+  <!-- Шарниры -->
+  <g>
+    <circle cx="352" cy="512" r="22" fill="#FFFFFF" stroke="#2857A4" stroke-width="4"/>
+    <circle cx="352" cy="512" r="7" fill="#D47A42"/>
+    <circle cx="262" cy="372" r="19" fill="#FFFFFF" stroke="#2857A4" stroke-width="4"/>
+    <circle cx="262" cy="372" r="6" fill="#D47A42"/>
+    <circle cx="402" cy="292" r="15" fill="#FFFFFF" stroke="#2857A4" stroke-width="4"/>
+    <circle cx="402" cy="292" r="5" fill="#D47A42"/>
+  </g>
+
+  <!-- Захват и объект -->
+  <g stroke="#2857A4" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M402 292l44-24"/>
+    <path d="M446 268l18-22M446 268l20 12"/>
+    <path d="M464 246l-8-16M466 280l-6 16"/>
+  </g>
+  <rect x="452" y="216" width="36" height="36" rx="4" fill="#D47A42"/>
+  <path d="M452 228h36M470 216v36" stroke="#F4F2EC" stroke-width="2" opacity=".7"/>
+
+  <!-- Кабель -->
+  <path d="M315 680C250 640 220 560 262 372" fill="none" stroke="#2857A4" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>
+
+  <!-- Ультразвуковой датчик -->
+  <g>
+    <rect x="500" y="520" width="70" height="52" rx="6" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+    <circle cx="521" cy="546" r="9" fill="#DCD9D0" stroke="#2857A4" stroke-width="2"/>
+    <circle cx="549" cy="546" r="9" fill="#DCD9D0" stroke="#2857A4" stroke-width="2"/>
+    <g fill="none" stroke="#D47A42" stroke-width="2" opacity=".85">
+      <path d="M582 528a26 26 0 0 1 0 36"/>
+      <path d="M592 518a40 40 0 0 1 0 56"/>
+    </g>
+  </g>
+
+  <!-- Подписи с линиями-указателями -->
+  <g font-family="monospace" font-size="11" fill="#747A80">
+    <path d="M374 520h96" stroke="#747A80" stroke-width="1"/>
+    <text x="480" y="516">SERVO A2</text>
+    <path d="M242 366h-92" stroke="#747A80" stroke-width="1"/>
+    <text x="60" y="362">ENCODER</text>
+    <path d="M470 244h70" stroke="#747A80" stroke-width="1"/>
+    <text x="490" y="240">GRIPPER</text>
+    <text x="470" y="592">ULTRASONIC</text>
+  </g>
+
+  <!-- Нижняя плашка -->
+  <g font-family="monospace" font-size="11" fill="#747A80">
+    <path d="M40 770h560" stroke="#DCD9D0"/>
+    <text x="40" y="786">FIG. 01 — CONTROL UNIT / SENSOR ARRAY</text>
+    <text x="520" y="786">© 2026</text>
+  </g>
+</svg>

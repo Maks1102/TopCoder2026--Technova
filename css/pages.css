@@ -1,12 +1,22 @@
 /* ==========================================================================
    Стили конкретных страниц и разделов.
-   Наполняются по мере реализации разделов TODO.
    ========================================================================== */
 
 /* Заголовок внутренней страницы */
 .page-head {
+  position: relative;
   padding-block: var(--space-7) var(--space-6);
   border-bottom: 1px solid var(--border);
+}
+
+.page-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 96px;
+  height: 3px;
+  background: var(--accent);
 }
 
 .page-head__lead {
@@ -18,8 +28,24 @@
 
 /* Первый экран */
 .hero {
+  position: relative;
   padding-block: var(--space-9) var(--space-10);
+  overflow: hidden;
 }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent, #000 35%, #000 75%, transparent);
+  pointer-events: none;
+}
+
+.hero > .container { position: relative; }
 
 .hero__title { max-width: 16ch; }
 
@@ -74,3 +100,6 @@
   font-size: var(--text-xs);
   letter-spacing: 0.14em;
 }
+
+/* Плавное покачивание иллюстрации первого экрана */
+.tech-illustration { animation: drift 9s ease-in-out infinite; }

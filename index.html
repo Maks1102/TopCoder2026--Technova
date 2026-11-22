@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
   <script>
     (function () {
       try {
@@ -38,6 +39,7 @@
   <script src="data/search-index.js" defer></script>
   <script src="js/search.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/reveal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -48,22 +50,23 @@
       <div class="container asymmetric">
         <div>
           <p class="eyebrow">Лаборатория TECHNOVA / 01</p>
-          <h1 class="hero__title" id="hero-title">Будущее начинается с вопроса</h1>
-          <p class="hero__lead">
+          <h1 class="hero__title reveal" id="hero-title">Будущее начинается с вопроса</h1>
+          <p class="hero__lead reveal" style="--reveal-delay: 90ms">
             <strong>Исследуй. Программируй. Создавай.</strong><br>
             TECHNOVA — образовательное пространство для подростков, которые хотят понять,
             как устроен цифровой мир, и научиться создавать собственные технологические проекты.
           </p>
-          <div class="hero__actions">
+          <div class="hero__actions reveal" style="--reveal-delay: 160ms">
             <a class="btn btn--primary" href="#directions">Выбрать направление</a>
             <a class="btn btn--outline" href="practice.html">Открыть практикум</a>
           </div>
         </div>
-        <div class="schematic" role="img" aria-label="Схема робототехнического устройства">
-          <span class="schematic__label schematic__label--top">LAB / 01 — ROBOTICS UNIT</span>
-          <span class="schematic__core">CONTROL UNIT</span>
-          <span class="schematic__label schematic__label--bottom">TECHNOVA · 2026</span>
-        </div>
+        <figure class="figure figure--hero reveal">
+          <img class="tech-illustration" src="assets/illustrations/hero-robot.svg"
+               alt="Техническая иллюстрация лабораторного робота-манипулятора с датчиками и захватом"
+               width="640" height="800" fetchpriority="high">
+          <figcaption class="figure__caption">Рис. 01 — лабораторный манипулятор</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -75,25 +78,37 @@
           <p>Четыре дисциплины, из которых складывается современный технологический мир.</p>
         </div>
         <div class="grid grid--4">
-          <article class="card card--interactive">
+          <article class="card card--interactive card--direction reveal" style="--reveal-delay: 0ms">
+            <div class="card__media">
+              <img src="assets/illustrations/direction-code.svg" alt="" width="240" height="180" loading="lazy">
+            </div>
             <span class="card__index">01 / CODE</span>
             <h3 class="card__title">Программирование</h3>
             <p class="card__text">Алгоритмы и язык Python: от первой программы до собственных проектов.</p>
             <a class="card__link" href="programming.html">Изучать →</a>
           </article>
-          <article class="card card--interactive">
+          <article class="card card--interactive card--direction reveal" style="--reveal-delay: 80ms">
+            <div class="card__media">
+              <img src="assets/illustrations/direction-robot.svg" alt="" width="240" height="180" loading="lazy">
+            </div>
             <span class="card__index">02 / MECH</span>
             <h3 class="card__title">Робототехника</h3>
             <p class="card__text">От идеи до работающего механизма: датчики, моторы и микроконтроллеры.</p>
             <a class="card__link" href="robotics.html">Изучать →</a>
           </article>
-          <article class="card card--interactive">
+          <article class="card card--interactive card--direction reveal" style="--reveal-delay: 160ms">
+            <div class="card__media">
+              <img src="assets/illustrations/direction-ai.svg" alt="" width="240" height="180" loading="lazy">
+            </div>
             <span class="card__index">03 / NEURO</span>
             <h3 class="card__title">Искусственный интеллект</h3>
             <p class="card__text">Как научить компьютер распознавать изображения и находить закономерности.</p>
             <a class="card__link" href="ai.html">Изучать →</a>
           </article>
-          <article class="card card--interactive">
+          <article class="card card--interactive card--direction reveal" style="--reveal-delay: 240ms">
+            <div class="card__media">
+              <img src="assets/illustrations/direction-math.svg" alt="" width="240" height="180" loading="lazy">
+            </div>
             <span class="card__index">04 / LOGIC</span>
             <h3 class="card__title">Математика</h3>
             <p class="card__text">Логика, системы счисления и вероятность — основа цифрового мира.</p>
@@ -111,13 +126,13 @@
           <p>Научно-популярные материалы, которые объясняют привычные вещи понятным языком.</p>
         </div>
         <div class="grid grid--2">
-          <article class="card">
+          <article class="card reveal">
             <span class="card__index">ARTICLE / 01</span>
             <h3 class="card__title">Как компьютер хранит информацию?</h3>
             <p class="card__text">Разбираемся, почему всё вокруг сводится к нулям и единицам.</p>
             <a class="card__link" href="pages/binary.html">Читать →</a>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <span class="card__index">ARTICLE / 02</span>
             <h3 class="card__title">Как нейросеть распознаёт изображения?</h3>
             <p class="card__text">От пикселей до ответа: путь сигнала внутри сети.</p>
@@ -135,11 +150,12 @@
           <p>Цель, компоненты, принцип работы и ожидаемый результат — всё, чтобы собрать первый проект.</p>
           <a class="btn btn--accent" href="practice.html">Начать исследование</a>
         </div>
-        <div class="schematic" role="img" aria-label="Схема умной системы освещения">
-          <span class="schematic__label schematic__label--top">PROJECT / SMART LIGHT</span>
-          <span class="schematic__core">SENSOR → CONTROLLER → LED</span>
-          <span class="schematic__label schematic__label--bottom">TECHNOVA · 2026</span>
-        </div>
+        <figure class="figure reveal">
+          <img src="assets/illustrations/smart-light.svg"
+               alt="Схема умной системы освещения: датчик, контроллер и светодиодная лампа"
+               width="640" height="400" loading="lazy">
+          <figcaption class="figure__caption">Рис. 02 — датчик → контроллер → светодиод</figcaption>
+        </figure>
       </div>
     </section>
   </main>
