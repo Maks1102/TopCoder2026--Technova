@@ -37,23 +37,250 @@
       <div class="container">
         <p class="eyebrow">Направление 01 / Code</p>
         <h1>Программирование — язык, на котором говорят технологии</h1>
-        <p class="page-head__lead">Изучи основы алгоритмизации и научись создавать программы на Python.</p>
+        <p class="page-head__lead">Изучи основы алгоритмизации и научись создавать программы на Python. Каждая тема заканчивается небольшим заданием.</p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Программа раздела</h2><p>От первой программы до практических задач.</p></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Что такое программирование?</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Алгоритмы</h3><span class="level level--basic">Базовый</span><a class="card__link" href="pages/algorithms.html">Открыть материал →</a></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Знакомство с Python</h3><span class="level level--basic">Базовый</span><a class="card__link" href="pages/python-basics.html">Открыть материал →</a></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Переменные и типы данных</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Условия и циклы</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">06</span><h3 class="card__title">Функции</h3><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal"><span class="card__index">07</span><h3 class="card__title">Практические задачи</h3><span class="level level--advanced">Продвинутый</span><a class="card__link" href="practice.html">Перейти в практикум →</a></article>
+
+    <div class="container">
+      <nav class="lesson-nav" aria-label="Содержание раздела">
+        <a href="#intro">Введение</a>
+        <a href="#algorithms">Алгоритмы</a>
+        <a href="#python">Python</a>
+        <a href="#variables">Переменные</a>
+        <a href="#conditions">Условия</a>
+        <a href="#loops">Циклы</a>
+        <a href="#functions">Функции</a>
+        <a href="#tasks">Задачи</a>
+      </nav>
+
+      <section class="lesson reveal" id="intro">
+        <div class="lesson__head">
+          <span class="lesson__num">01</span>
+          <h2>Что такое программирование?</h2>
+          <span class="level level--basic">Базовый</span>
         </div>
-      </div>
-    </section>
+        <div class="prose">
+          <p><strong>Программа</strong> — это набор команд, которые компьютер выполняет в точном порядке. Представь рецепт: если пропустить шаг или перепутать последовательность, блюдо не получится. Компьютер тоже не «догадывается» о твоих намерениях — он делает только то, что написано.</p>
+          <p>Программирование учит объяснять задачу так точно, чтобы её смог выполнить даже бездумный исполнитель. Именно поэтому оно так сильно развивает логическое мышление.</p>
+        </div>
+        <div class="note">
+          <p class="note__title">Важная мысль</p>
+          <p>Ошибка в программе — это не провал, а обратная связь. Компьютер честно говорит: «Я не понял, что ты имел в виду».</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — описать бытовой алгоритм</summary>
+          <p>Запиши 5 шагов, как ты собираешь рюкзак в школу. Попроси одноклассника выполнить их буквально — и ты сразу увидишь, где инструкция была неполной.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="algorithms">
+        <div class="lesson__head">
+          <span class="lesson__num">02</span>
+          <h2>Алгоритмы</h2>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <div class="prose">
+          <p><strong>Алгоритм</strong> — это конечная последовательность понятных шагов для решения задачи. У настоящего алгоритма есть четыре свойства:</p>
+          <ul>
+            <li><strong>Конечность</strong> — рано или поздно он заканчивается.</li>
+            <li><strong>Однозначность</strong> — каждый шаг можно понять только одним способом.</li>
+            <li><strong>Вход и выход</strong> — есть данные, которые мы получаем, и результат, который выдаём.</li>
+            <li><strong>Результативность</strong> — алгоритм решает именно ту задачу, для которой создан.</li>
+          </ul>
+          <p>Алгоритмы бывают линейными (шаги идут по порядку), ветвящимися (есть условие, которое меняет путь) и циклическими (некоторые шаги повторяются).</p>
+        </div>
+        <div class="flow" aria-label="Пример линейного алгоритма">
+          <span class="flow__step">INPUT</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ОБРАБОТКА</span><span class="flow__arrow">→</span>
+          <span class="flow__step">OUTPUT</span>
+        </div>
+        <p><a href="pages/algorithms.html">Подробный материал об алгоритмах →</a></p>
+        <details class="exercise">
+          <summary>Практическое задание — найти ветвление</summary>
+          <p>Придумай 3 бытовые ситуации, где решение зависит от условия. Например: «если идёт дождь — взять зонт, иначе — взять кепку».</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="python">
+        <div class="lesson__head">
+          <span class="lesson__num">03</span>
+          <h2>Знакомство с Python</h2>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <div class="prose">
+          <p>Python — язык программирования, на котором пишут сайты, научные расчёты, программы для роботов и системы искусственного интеллекта. Его выбирают за понятный синтаксис: код на Python читается почти как обычный язык.</p>
+          <p>Первая программа выводит на экран текст. Команда <code>print()</code> печатает то, что находится в скобках, а всё, что начинается с <code>#</code>, компьютер пропускает — это комментарии для человека.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-com"># Моя первая программа</span>
+<span class="tok-kw">print</span>(<span class="tok-str">"Привет, TECHNOVA!"</span>)
+<span class="tok-kw">print</span>(<span class="tok-num">2</span> + <span class="tok-num">3</span>)  <span class="tok-com"># выведет 5</span></code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Обрати внимание</p>
+          <p>В Python важен регистр: <code>Print</code> и <code>print</code> — разные имена, и вторая команда сработает, а первая нет.</p>
+        </div>
+        <p><a href="pages/python-basics.html">Открыть полное введение в Python →</a></p>
+        <details class="exercise">
+          <summary>Практическое задание — своя первая программа</summary>
+          <p>Напиши программу, которая выводит твоё имя, возраст и текст «Я начинаю изучать Python». Проверь, что каждая строка выводится отдельно.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="variables">
+        <div class="lesson__head">
+          <span class="lesson__num">04</span>
+          <h2>Переменные и типы данных</h2>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <div class="prose">
+          <p><strong>Переменная</strong> — это именованная ячейка памяти, в которой лежит значение. Создаётся она так: <code>имя = значение</code>. Значение можно менять сколько угодно раз.</p>
+          <p>Основные типы данных:</p>
+          <ul>
+            <li><code>int</code> — целые числа (<code>14</code>);</li>
+            <li><code>float</code> — дробные числа (<code>36.6</code>);</li>
+            <li><code>str</code> — текст в кавычках (<code>"Мария"</code>);</li>
+            <li><code>bool</code> — логические значения <code>True</code> и <code>False</code>.</li>
+          </ul>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>age = <span class="tok-num">14</span>
+temperature = <span class="tok-num">36.6</span>
+name = <span class="tok-str">"Мария"</span>
+is_student = <span class="tok-kw">True</span>
+
+<span class="tok-kw">print</span>(name, age, temperature)
+<span class="tok-kw">print</span>(<span class="tok-kw">type</span>(age))  <span class="tok-com"># &lt;class 'int'&gt;</span></code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Правила имени</p>
+          <p>Имена пиши в <code>snake_case</code>, начинай с буквы и не используй пробелы: <code>favorite_subject</code>, а не <code>любимый предмет</code>.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — анкета</summary>
+          <p>Создай четыре переменные: имя, возраст, любимый предмет и «ученик ли ты». Выведи их одной строкой через запятую.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="conditions">
+        <div class="lesson__head">
+          <span class="lesson__num">05</span>
+          <h2>Условия</h2>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <div class="prose">
+          <p>Условие позволяет выбрать один из нескольких путей развития программы. После <code>if</code> пишется проверка, а следующий за ним блок выполняется только если проверка истинна. Ветка <code>else</code> срабатывает во всех остальных случаях.</p>
+          <p>Для сравнения используются <code>==</code> (равно), <code>!=</code> (не равно), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> и <code>&lt;=</code>. Обрати внимание: <code>=</code> присваивает значение, а <code>==</code> сравнивает.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · чётное или нечётное</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>number = <span class="tok-kw">int</span>(<span class="tok-kw">input</span>(<span class="tok-str">"Введите число: "</span>))
+
+<span class="tok-kw">if</span> number % <span class="tok-num">2</span> == <span class="tok-num">0</span>:
+    <span class="tok-kw">print</span>(<span class="tok-str">"Число чётное"</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-kw">print</span>(<span class="tok-str">"Число нечётное"</span>)</code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Что такое %</p>
+          <p>Оператор <code>%</code> возвращает остаток от деления. Если остаток от деления на 2 равен нулю — число чётное. Строки после <code>if</code> и <code>else</code> обязательно сдвинуты на 4 пробела: этот отступ образует блок.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — большее число</summary>
+          <p>Введи два числа и выведи большее из них. Подсказка: используй <code>if a &gt; b:</code> и ветку <code>else</code>.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="loops">
+        <div class="lesson__head">
+          <span class="lesson__num">06</span>
+          <h2>Циклы</h2>
+          <span class="level level--basic">Базовый</span>
+        </div>
+        <div class="prose">
+          <p><strong>Цикл</strong> повторяет блок кода несколько раз. <code>for</code> подходит, когда заранее известно количество повторов, а <code>while</code> — когда повторы зависят от условия.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · цикл for</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>total = <span class="tok-num">0</span>
+<span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-kw">range</span>(<span class="tok-num">1</span>, <span class="tok-num">11</span>):
+    total += i
+
+<span class="tok-kw">print</span>(<span class="tok-str">"Сумма чисел от 1 до 10:"</span>, total)</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · цикл while</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>i = <span class="tok-num">1</span>
+<span class="tok-kw">while</span> i &lt;= <span class="tok-num">5</span>:
+    <span class="tok-kw">print</span>(i)
+    i += <span class="tok-num">1</span></code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Осторожно: бесконечный цикл</p>
+          <p>В <code>while</code> обязательно меняй переменную условия внутри цикла. Иначе условие никогда не станет ложным, и программа будет работать бесконечно.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — таблица умножения</summary>
+          <p>Выведи таблицу умножения на 7 от 1 до 9. Каждая строка должна выглядеть так: <code>7 * 3 = 21</code>.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="functions">
+        <div class="lesson__head">
+          <span class="lesson__num">07</span>
+          <h2>Функции</h2>
+          <span class="level level--advanced">Продвинутый</span>
+        </div>
+        <div class="prose">
+          <p><strong>Функция</strong> — это именованный блок кода, который можно вызывать много раз. Она принимает параметры и может вернуть результат через <code>return</code>. Функции помогают не повторять один и тот же код.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · функция</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">def</span> <span class="tok-kw">is_even</span>(number):
+    <span class="tok-kw">return</span> number % <span class="tok-num">2</span> == <span class="tok-num">0</span>
+
+<span class="tok-kw">print</span>(is_even(<span class="tok-num">10</span>))  <span class="tok-com"># True</span>
+<span class="tok-kw">print</span>(is_even(<span class="tok-num">7</span>))   <span class="tok-com"># False</span></code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Зачем это нужно</p>
+          <p>Представь, что проверку чётности нужно сделать в десяти местах программы. С функцией ты напишешь её один раз и будешь просто вызывать по имени.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — максимум из двух</summary>
+          <p>Напиши функцию <code>maximum(a, b)</code>, которая возвращает большее из двух чисел. Вызови её для пар (3, 8) и (11, 4).</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="tasks">
+        <div class="lesson__head">
+          <span class="lesson__num">08</span>
+          <h2>Практические задачи</h2>
+          <span class="level level--advanced">Продвинутый</span>
+        </div>
+        <div class="prose">
+          <p>Попробуй решить задачи сам, а затем раскрой решение и сравни. Ошибки — нормальная часть обучения: важно понять, почему код работает именно так.</p>
+        </div>
+        <details class="exercise">
+          <summary>Задача 1 — чётное или нечётное</summary>
+          <p>Напиши программу, определяющую, является ли введённое число чётным или нечётным.</p>
+          <p><strong>Решение:</strong> используй оператор <code>%</code> и условие <code>if number % 2 == 0</code> — код приведён в разделе «Условия».</p>
+        </details>
+        <details class="exercise">
+          <summary>Задача 2 — сумма чётных чисел</summary>
+          <p>Найди сумму всех чётных чисел от 1 до 20.</p>
+          <p><strong>Решение:</strong> пройди циклом <code>for i in range(1, 21)</code>, внутри добавь <code>if i % 2 == 0: total += i</code>. Ответ — 110.</p>
+        </details>
+        <details class="exercise">
+          <summary>Задача 3 — проверка длины пароля</summary>
+          <p>Напиши функцию, которая принимает пароль и возвращает <code>True</code>, если его длина не меньше 8 символов.</p>
+          <p><strong>Решение:</strong> <code>def valid(password): return len(password) &gt;= 8</code>. Функция <code>len()</code> считает количество символов в строке.</p>
+        </details>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--primary" href="practice.html#python-quiz">Проверить знания тестом по Python</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

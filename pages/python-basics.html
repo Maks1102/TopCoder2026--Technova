@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Введение в Python — TECHNOVA</title>
-  <meta name="description" content="Первая программа на Python: переменные, типы данных и вывод результата.">
+  <meta name="description" content="Первая программа на Python: переменные, типы данных и ввод данных с клавиатуры.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Введение в Python — TECHNOVA">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -36,23 +36,101 @@
       <div class="container">
         <p class="eyebrow">Учебный материал / Базовый</p>
         <h1>Введение в Python</h1>
-        <p class="page-head__lead">Первая программа, переменные и типы данных.</p>
+        <p class="page-head__lead">Первая программа, переменные, типы данных и ввод с клавиатуры.</p>
         <p><span class="level level--basic">Базовый</span></p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Содержание материала</h2></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Что такое Python</h3></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Первая программа</h3></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Переменные</h3></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Типы данных</h3></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Практическое задание</h3></article>
+
+    <div class="container">
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Почему Python?</h2></div>
+        <div class="prose">
+          <p>Python появился в 1991 году, а сегодня используется в школьных проектах, научных лабораториях, веб-сайтах и системах искусственного интеллекта. Его код похож на обычный язык, поэтому начинать удобно именно с него.</p>
+          <p>Python — <strong>интерпретируемый</strong> язык: программа выполняется построчно, и ошибку можно исправить сразу, не собирая проект заново.</p>
         </div>
-        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../programming.html">Вернуться в раздел</a></p>
-      </div>
-    </section>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Первая программа</h2></div>
+        <div class="prose">
+          <p>Команда <code>print()</code> выводит значение на экран. Текст берётся в кавычки — одинарные или двойные, это неважно. Всё, что начинается с <code>#</code>, является комментарием и компьютером игнорируется.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-com"># Моя программа</span>
+<span class="tok-kw">print</span>(<span class="tok-str">"Привет, мир!"</span>)
+<span class="tok-kw">print</span>(<span class="tok-str">'Я учу Python'</span>)
+<span class="tok-kw">print</span>(<span class="tok-num">7</span> * <span class="tok-num">6</span>)</code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Проверь себя</p>
+          <p>Попробуй заменить текст в кавычках на своё имя и запустить программу ещё раз. Убедись, что каждая команда выводит отдельную строку.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Переменные</h2></div>
+        <div class="prose">
+          <p>Переменная — это имя для значения. Оператор <code>=</code> не означает «равно»: он <strong>присваивает</strong> правую часть левой. Одно и то же имя можно использовать много раз, и каждый раз оно будет хранить новое значение.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>score = <span class="tok-num">10</span>
+<span class="tok-kw">print</span>(score)   <span class="tok-com"># 10</span>
+
+score = score + <span class="tok-num">5</span>
+<span class="tok-kw">print</span>(score)   <span class="tok-com"># 15</span></code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Имена переменных</p>
+          <p>Имя может содержать буквы, цифры и подчёркивание, но не может начинаться с цифры. Слова разделяют подчёркиванием: <code>total_score</code>.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Типы данных</h2></div>
+        <div class="prose">
+          <p>Тип данных определяет, какие действия можно выполнять со значением. Узнать тип помогает функция <code>type()</code>.</p>
+          <table>
+            <thead><tr><th>Тип</th><th>Пример</th><th>Описание</th></tr></thead>
+            <tbody>
+              <tr><td><code>int</code></td><td><code>42</code></td><td>целое число</td></tr>
+              <tr><td><code>float</code></td><td><code>3.14</code></td><td>дробное число</td></tr>
+              <tr><td><code>str</code></td><td><code>"школа"</code></td><td>текст</td></tr>
+              <tr><td><code>bool</code></td><td><code>True</code></td><td>истина или ложь</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">print</span>(<span class="tok-kw">type</span>(<span class="tok-num">42</span>))        <span class="tok-com"># &lt;class 'int'&gt;</span>
+<span class="tok-kw">print</span>(<span class="tok-kw">type</span>(<span class="tok-num">3.14</span>))      <span class="tok-com"># &lt;class 'float'&gt;</span>
+<span class="tok-kw">print</span>(<span class="tok-kw">type</span>(<span class="tok-str">"школа"</span>))    <span class="tok-com"># &lt;class 'str'&gt;</span>
+<span class="tok-kw">print</span>(<span class="tok-kw">type</span>(<span class="tok-kw">True</span>))      <span class="tok-com"># &lt;class 'bool'&gt;</span></code></pre>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Ввод данных</h2></div>
+        <div class="prose">
+          <p>Функция <code>input()</code> задаёт вопрос и ждёт ответа пользователя. Она всегда возвращает текст, поэтому для чисел результат нужно преобразовать функцией <code>int()</code> или <code>float()</code>.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>name = <span class="tok-kw">input</span>(<span class="tok-str">"Как тебя зовут? "</span>)
+age = <span class="tok-kw">int</span>(<span class="tok-kw">input</span>(<span class="tok-str">"Сколько тебе лет? "</span>))
+
+<span class="tok-kw">print</span>(<span class="tok-str">"Привет,"</span>, name + <span class="tok-str">"!"</span>)
+<span class="tok-kw">print</span>(<span class="tok-str">"Через год тебе будет"</span>, age + <span class="tok-num">1</span>)</code></pre>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — визитка</summary>
+          <p>Спроси у пользователя имя, возраст и любимый предмет, затем выведи три строки с этими данными. Добавь поздравление для того, кому исполняется 14 лет.</p>
+        </details>
+      </section>
+
+      <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../programming.html">Продолжить раздел «Программирование»</a></p>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

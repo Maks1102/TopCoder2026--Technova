@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Алгоритмы — TECHNOVA</title>
-  <meta name="description" content="Что такое алгоритм, его свойства и примеры алгоритмического мышления.">
+  <meta name="description" content="Что такое алгоритм, его свойства и формы записи: от блок-схемы до программы на Python.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Алгоритмы — TECHNOVA">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -40,19 +40,92 @@
         <p><span class="level level--basic">Базовый</span></p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Содержание материала</h2></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Что такое алгоритм</h3></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Свойства алгоритма</h3></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Блок-схемы</h3></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Линейные и ветвящиеся алгоритмы</h3></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Практическое задание</h3></article>
+
+    <div class="container">
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Что такое алгоритм</h2></div>
+        <div class="prose">
+          <p>Слово «алгоритм» происходит от имени математика аль-Хорезми. Сегодня так называют <strong>конечную последовательность точных правил</strong>, которые приводят от исходных данных к результату.</p>
+          <p>Алгоритмом является и рецепт блюда, и инструкция по сборке мебели, и программа на компьютере. Главное — чтобы каждый шаг был понятен однозначно.</p>
         </div>
-        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../programming.html">Вернуться в раздел</a></p>
-      </div>
-    </section>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Свойства алгоритма</h2></div>
+        <div class="prose">
+          <ul>
+            <li><strong>Конечность.</strong> После нескольких шагов алгоритм завершается.</li>
+            <li><strong>Однозначность.</strong> Каждый шаг имеет только одно толкование.</li>
+            <li><strong>Входные данные.</strong> То, что алгоритм получает в начале.</li>
+            <li><strong>Выходные данные.</strong> Результат, который он выдаёт в конце.</li>
+            <li><strong>Эффективность.</strong> Алгоритм решает задачу без лишних действий.</li>
+          </ul>
+        </div>
+        <div class="flow" aria-label="Общая структура алгоритма">
+          <span class="flow__step">ВХОД</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ШАГИ</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ВЫХОД</span>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Формы записи</h2></div>
+        <div class="prose">
+          <p>Алгоритм можно записать словами, блок-схемой, псевдокодом или готовым кодом на языке программирования. Псевдокод — это промежуточный вариант: он похож на программу, но не привязан к конкретному языку.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>псевдокод</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>ВВОД число
+ЕСЛИ число чётное
+    ВЫВЕСТИ «Чётное»
+ИНАЧЕ
+    ВЫВЕСТИ «Нечётное»</code></pre>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Три вида структур</h2></div>
+        <div class="prose">
+          <p>Любой сложный алгоритм собирается из трёх простых структур: линейной, ветвящейся и циклической.</p>
+          <p><strong>Линейная</strong> — шаги идут один за другим. <strong>Ветвящаяся</strong> — выбор одного из двух путей по условию. <strong>Циклическая</strong> — повторение блока, пока выполняется условие.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · ветвление</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>temperature = <span class="tok-num">17</span>
+<span class="tok-kw">if</span> temperature &lt; <span class="tok-num">18</span>:
+    <span class="tok-kw">print</span>(<span class="tok-str">"Надень куртку"</span>)
+<span class="tok-kw">else</span>:
+    <span class="tok-kw">print</span>(<span class="tok-str">"Можно без куртки"</span>)</code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · цикл</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-kw">range</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>):
+    <span class="tok-kw">print</span>(<span class="tok-str">"Шаг"</span>, i)</code></pre>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Типичные ошибки</h2></div>
+        <div class="prose">
+          <ul>
+            <li><strong>Бесконечный цикл.</strong> Условие никогда не меняется, и алгоритм не завершается.</li>
+            <li><strong>Неоднозначный шаг.</strong> «Подождать немного» — сколько именно?</li>
+            <li><strong>Пропущенный случай.</strong> Условие не покрывает все варианты, и программа не знает, что делать.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <p class="note__title">Совет</p>
+          <p>Перед тем как писать код, проверь алгоритм на трёх примерах: обычном, граничном и неожиданном. Это экономит много времени на отладке.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — найди ошибку</summary>
+          <p>В алгоритме «обойти препятствие» написано: «Если препятствие — поверни». Почему инструкция неполная? Потому что не сказано, в какую сторону и на какой угол поворачивать.</p>
+        </details>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../practice.html#debug">Попробовать задание «Найди ошибку»</a></p>
+      </section>
+
+      <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../programming.html">Вернуться к разделу «Программирование»</a></p>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

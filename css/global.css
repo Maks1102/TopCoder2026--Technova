@@ -133,6 +133,26 @@ kbd {
 .prose ol { list-style: decimal; }
 .prose li::marker { color: var(--accent); }
 
+table {
+  margin-block: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+th, td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 /* ---------- Общие заголовки секций ---------- */
 
 .eyebrow {

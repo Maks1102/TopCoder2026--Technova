@@ -323,3 +323,95 @@
   background: var(--accent);
   color: var(--on-accent);
 }
+
+/* ---------- Учебный материал ---------- */
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-6);
+}
+
+.lesson-nav a {
+  padding: 0.35em 0.8em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--text-sm);
+}
+
+.lesson-nav a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.lesson {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--border);
+}
+
+.lesson:last-of-type { border-bottom: 0; }
+
+.lesson__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.lesson__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.lesson h2 { margin: 0; }
+.lesson p { max-width: 74ch; }
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-5);
+}
+
+.flow__step {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.flow__arrow { color: var(--accent); font-size: var(--text-lg); }
+
+.exercise {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+
+.exercise summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.exercise[open] summary {
+  margin-bottom: var(--space-3);
+  color: var(--primary);
+}
+
+.exercise p:last-child { margin-bottom: 0; }
+
+/* Подсветка кода */
+.tok-kw { color: var(--primary); font-weight: 600; }
+.tok-str { color: var(--success); }
+.tok-com { color: var(--text-muted); font-style: italic; }
+.tok-num { color: var(--accent-strong); }
