@@ -22,6 +22,7 @@
   <script src="js/components.js" defer></script><script src="js/navigation.js" defer></script>
   <script src="data/search-index.js" defer></script><script src="js/search.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/selfcheck.js" defer></script>
   <script src="js/reveal.js" defer></script>
 </head>
 <body>
@@ -37,23 +38,160 @@
       <div class="container">
         <p class="eyebrow">Направление 04 / Logic</p>
         <h1>Математика — основа цифрового мира</h1>
-        <p class="page-head__lead">Решай задачи и разбирайся, как математика работает в программировании.</p>
+        <p class="page-head__lead">Решай задачи и разбирайся, как логика, числа и геометрия работают в программировании.</p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Программа раздела</h2><p>От логики до статистики.</p></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Логика</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Алгоритмическое мышление</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Системы счисления</h3><span class="level level--basic">Базовый</span><a class="card__link" href="pages/binary.html">Открыть материал →</a></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Геометрия в компьютерной графике</h3><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Математика в программировании</h3><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal"><span class="card__index">06</span><h3 class="card__title">Вероятность</h3><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal"><span class="card__index">07</span><h3 class="card__title">Статистика</h3><span class="level level--advanced">Продвинутый</span></article>
+
+    <div class="container">
+      <nav class="lesson-nav" aria-label="Содержание раздела">
+        <a href="#logic">Логика</a><a href="#thinking">Мышление</a><a href="#binary">Счисления</a>
+        <a href="#geometry">Геометрия</a><a href="#code">В коде</a><a href="#probability">Вероятность</a>
+        <a href="#statistics">Статистика</a>
+      </nav>
+
+      <section class="lesson reveal" id="logic">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Логика</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Высказывание</strong> — это утверждение, которое может быть истинным или ложным. «Число 7 нечётное» — истина. «Сегодня среда, если идёт дождь» — тоже высказывание, а значит, его можно проверить.</p>
+          <p>Из простых высказываний строят сложные с помощью операций:</p>
+          <ul>
+            <li><strong>И</strong> (<code>and</code>) — истина, когда истинны обе части;</li>
+            <li><strong>ИЛИ</strong> (<code>or</code>) — истина, когда истинна хотя бы одна часть;</li>
+            <li><strong>НЕ</strong> (<code>not</code>) — переворачивает значение.</li>
+          </ul>
+          <table>
+            <thead><tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th></tr></thead>
+            <tbody>
+              <tr><td>истина</td><td>истина</td><td>истина</td><td>истина</td></tr>
+              <tr><td>истина</td><td>ложь</td><td>ложь</td><td>истина</td></tr>
+              <tr><td>ложь</td><td>ложь</td><td>ложь</td><td>ложь</td></tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+        <div class="quiz" data-selfcheck data-answer="b" data-explanation="5 == 5 — истина, 5 &gt; 0 — истина, значит вся конструкция с and тоже истинна.">
+          <p class="quiz__question">Какое выражение истинно при a = 5?</p>
+          <div class="quiz__options">
+            <label class="quiz__option"><input type="radio" name="q-logic" value="a"> a &gt; 10</label>
+            <label class="quiz__option"><input type="radio" name="q-logic" value="b"> a == 5 and a &gt; 0</label>
+            <label class="quiz__option"><input type="radio" name="q-logic" value="c"> not (a == 5)</label>
+          </div>
+          <button class="btn btn--primary btn--sm" type="button" data-check>Проверить</button>
+          <p class="quiz__feedback" data-feedback hidden></p>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="thinking">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Алгоритмическое мышление</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p>Алгоритмическое мышление — это способ решать задачи, разбивая их на понятные шаги. В нём выделяют четыре приёма:</p>
+          <ul>
+            <li><strong>Декомпозиция</strong> — разбить большую задачу на маленькие;</li>
+            <li><strong>Поиск закономерностей</strong> — заметить повторяющееся;</li>
+            <li><strong>Абстрагирование</strong> — отбросить лишние детали;</li>
+            <li><strong>Алгоритм</strong> — записать точную последовательность действий.</li>
+          </ul>
+          <p>Пример: чтобы найти самое большое число в списке, не нужно сравнивать все пары. Достаточно пройти по списку один раз, запоминая текущий максимум.</p>
+        </div>
+        <p><a href="pages/algorithms.html">Подробнее об алгоритмах →</a></p>
+        <details class="exercise">
+          <summary>Задача — найди максимум</summary>
+          <p>Для списка [4, 9, 2, 9, 6] запиши, как меняется «текущий максимум» на каждом шаге. Ответ: 4 → 9 → 9 → 9 → 9.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="binary">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Системы счисления</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p>В десятичной системе разряды — это степени числа 10: единицы, десятки, сотни. В <strong>двоичной</strong> системе разряды — степени двойки: 1, 2, 4, 8, 16… Компьютер использует её, потому что транзистор имеет два устойчивых состояния: «включено» и «выключено».</p>
+          <p>Чтобы перевести 13 в двоичную систему, делим число на 2 и записываем остатки:</p>
+          <table>
+            <thead><tr><th>Деление</th><th>Частное</th><th>Остаток</th></tr></thead>
+            <tbody>
+              <tr><td>13 : 2</td><td>6</td><td>1</td></tr>
+              <tr><td>6 : 2</td><td>3</td><td>0</td></tr>
+              <tr><td>3 : 2</td><td>1</td><td>1</td></tr>
+              <tr><td>1 : 2</td><td>0</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <p>Остатки читаем снизу вверх: <strong>13₁₀ = 1101₂</strong>. Проверка: 1·8 + 1·4 + 0·2 + 1·1 = 13.</p>
+        </div>
+        <div class="quiz" data-selfcheck data-answer="a" data-explanation="1·4 + 0·2 + 1·1 = 5, значит 101₂ = 5₁₀.">
+          <p class="quiz__question">Чему равно число 101₂ в десятичной системе?</p>
+          <div class="quiz__options">
+            <label class="quiz__option"><input type="radio" name="q-binary" value="a"> 5</label>
+            <label class="quiz__option"><input type="radio" name="q-binary" value="b"> 6</label>
+            <label class="quiz__option"><input type="radio" name="q-binary" value="c"> 101</label>
+          </div>
+          <button class="btn btn--primary btn--sm" type="button" data-check>Проверить</button>
+          <p class="quiz__feedback" data-feedback hidden></p>
+        </div>
+        <p><a href="pages/binary.html">Разобраться подробнее →</a></p>
+      </section>
+
+      <section class="lesson reveal" id="geometry">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Геометрия в компьютерной графике</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p>Экран — это сетка пикселей, а значит, любая картинка описывается числами. Точка задаётся парой координат <code>(x, y)</code>, прямоугольник — координатой левого верхнего угла, шириной и высотой. Зная эти числа, можно определить, пересекаются ли два объекта — это нужно в играх.</p>
+          <p>Над фигурами выполняют три простых преобразования: <strong>сдвиг</strong> меняет положение, <strong>масштабирование</strong> — размер, <strong>поворот</strong> — направление. Каждое преобразование — это формула, которая превращает старые координаты в новые.</p>
+        </div>
+        <figure class="figure reveal">
+          <img src="assets/illustrations/geometry.svg" alt="Координатная плоскость с исходным треугольником и его смещённой, увеличенной и повёрнутой копиями" width="640" height="380" loading="lazy">
+          <figcaption class="figure__caption">Рис. 07 — преобразования фигуры на плоскости</figcaption>
+        </figure>
+        <details class="exercise">
+          <summary>Задача — смещение прямоугольника</summary>
+          <p>Прямоугольник имеет угол (10, 20) и размер 30×15. Куда окажется его угол после сдвига на (5, −8)? Ответ: (15, 12) — к x прибавили 5, из y вычли 8, потому что ось y на экране направлена вниз.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="code">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Математика в программировании</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p>Арифметика в Python почти совпадает со школьной, но есть важные операторы: <code>//</code> — целочисленное деление, <code>%</code> — остаток, <code>**</code> — возведение в степень. Остаток помогает определить чётность, а целочисленное деление — разбить количество на равные части.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>python · арифметика</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code><span class="tok-kw">print</span>(<span class="tok-num">17</span> // <span class="tok-num">5</span>)   <span class="tok-com"># 3 — целая часть</span>
+<span class="tok-kw">print</span>(<span class="tok-num">17</span> %  <span class="tok-num">5</span>)   <span class="tok-com"># 2 — остаток</span>
+<span class="tok-kw">print</span>(<span class="tok-num">2</span> ** <span class="tok-num">10</span>)  <span class="tok-com"># 1024</span>
+<span class="tok-kw">print</span>(<span class="tok-kw">round</span>(<span class="tok-num">3.14159</span>, <span class="tok-num">2</span>))  <span class="tok-com"># 3.14</span></code></pre>
+        </div>
+        <p>Ещё одна важная идея — <strong>сложность алгоритма</strong>. Она показывает, как быстро растёт время работы с увеличением данных. Поиск по списку из n элементов в худшем случае требует n сравнений — говорят, что алгоритм работает за O(n). Чем меньше сложность, тем лучше масштабируется программа.</p>
+      </section>
+
+      <section class="lesson reveal" id="probability">
+        <div class="lesson__head"><span class="lesson__num">06</span><h2>Вероятность</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Вероятность</strong> события — это мера того, насколько оно возможно. Если все исходы равновозможны, вероятность считают так:</p>
+          <p><code>P = число подходящих исходов / общее число исходов</code></p>
+          <p>При броске кубика 6 равновозможных исходов. Чётные числа — 2, 4, 6, то есть три исхода. Значит вероятность выпадения чётного числа равна 3/6 = 1/2.</p>
+          <p>Вероятность всегда находится между 0 (невозможно) и 1 (достоверно). Если события независимы, вероятности перемножают: шанс выбросить два «шестера» подряд — 1/6 × 1/6 = 1/36.</p>
+        </div>
+        <details class="exercise">
+          <summary>Задача — монетка</summary>
+          <p>Какова вероятность того, что при двух бросках монетки выпадет хотя бы один орёл? Все исходы: ОО, ОР, РО, РР. Подходят три. Ответ: 3/4.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="statistics">
+        <div class="lesson__head"><span class="lesson__num">07</span><h2>Статистика</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p>Статистика помогает описать набор данных несколькими числами:</p>
+          <ul>
+            <li><strong>Среднее</strong> — сумма всех значений, делённая на их количество;</li>
+            <li><strong>Медиана</strong> — значение в середине отсортированного списка;</li>
+            <li><strong>Мода</strong> — значение, которое встречается чаще всего;</li>
+            <li><strong>Размах</strong> — разница между максимальным и минимальным значением.</li>
+          </ul>
+          <p>Для оценок [4, 5, 3, 5, 4] среднее равно 4,2, медиана — 4, мода — 5, размах — 2. Статистику используют в играх (баланс), в науке (обработка измерений) и в машинном обучении (оценка качества модели).</p>
+        </div>
+        <details class="exercise">
+          <summary>Задача — свой набор данных</summary>
+          <p>Запиши свои 7 оценок за неделю. Найди среднее, медиану и моду. Сравни: какое число лучше описывает твой результат и почему?</p>
+        </details>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--primary" href="practice.html#binary">Потренироваться в переводе чисел</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

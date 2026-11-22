@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Системы счисления — TECHNOVA</title>
-  <meta name="description" content="Двоичная система счисления и перевод чисел — как компьютер хранит информацию.">
+  <meta name="description" content="Двоичная система счисления, перевод чисел, биты и байты — как компьютер хранит информацию.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Системы счисления — TECHNOVA">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -21,6 +21,7 @@
   <script src="../js/components.js" defer></script><script src="../js/navigation.js" defer></script>
   <script src="../data/search-index.js" defer></script><script src="../js/search.js" defer></script>
   <script src="../js/app.js" defer></script>
+  <script src="../js/selfcheck.js" defer></script>
   <script src="../js/reveal.js" defer></script>
 </head>
 <body>
@@ -36,23 +37,82 @@
       <div class="container">
         <p class="eyebrow">Учебный материал / Базовый</p>
         <h1>Системы счисления</h1>
-        <p class="page-head__lead">Почему компьютер считает в нулях и единицах и как это понять.</p>
+        <p class="page-head__lead">Почему компьютер считает в нулях и единицах и как перевести обычное число в двоичное.</p>
         <p><span class="level level--basic">Базовый</span></p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Содержание материала</h2></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Десятичная и двоичная системы</h3></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Разряды и веса</h3></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Перевод десятичного числа</h3></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Биты, байты и кодировка</h3></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Тренажёр перевода</h3><a class="card__link" href="../practice.html">Открыть практикум →</a></article>
+
+    <div class="container">
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Зачем компьютеру двойка?</h2></div>
+        <div class="prose">
+          <p>В основе процессора лежат транзисторы — крошечные переключатели. У каждого есть только два устойчивых состояния: пропускает ток или нет. Эти состояния удобно обозначить цифрами 0 и 1.</p>
+          <p>Одна цифра 0 или 1 называется <strong>битом</strong>. Из битов складываются числа, буквы, цвета пикселей и звук. Любая информация в компьютере в итоге представлена последовательностью битов.</p>
         </div>
-        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../mathematics.html">Вернуться в раздел</a></p>
-      </div>
-    </section>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Разряды и веса</h2></div>
+        <div class="prose">
+          <p>Привычная нам десятичная система позиционная: значение цифры зависит от её места. В числе 345 цифра 3 означает 300, потому что стоит в разряде сотен. В двоичной системе разряды — степени двойки:</p>
+          <table>
+            <thead><tr><th>Разряд</th><th>2⁷</th><th>2⁶</th><th>2⁵</th><th>2⁴</th><th>2³</th><th>2²</th><th>2¹</th><th>2⁰</th></tr></thead>
+            <tbody><tr><td>Вес</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></tbody>
+          </table>
+          <p>Чтобы прочитать двоичное число, складывают веса тех разрядов, где стоит единица. Например, 1011₂ = 8 + 0 + 2 + 1 = 11₁₀.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Перевод в двоичную систему</h2></div>
+        <div class="prose">
+          <p>Алгоритм прост: делим число на 2, запоминаем остаток, частное делим снова — и так до нуля. Потом читаем остатки <strong>снизу вверх</strong>.</p>
+        </div>
+        <div class="code-block">
+          <div class="code-block__bar"><span>алгоритм · 13₁₀ → 1101₂</span><button class="code-block__copy" type="button" data-copy-code>Копировать</button></div>
+          <pre><code>13 : 2 = 6  остаток 1
+ 6 : 2 = 3  остаток 0
+ 3 : 2 = 1  остаток 1
+ 1 : 2 = 0  остаток 1
+
+читаем снизу вверх: 1101</code></pre>
+        </div>
+        <div class="note">
+          <p class="note__title">Проверь результат</p>
+          <p>1101₂ = 1·8 + 1·4 + 0·2 + 1·1 = 13. Если сумма совпала с исходным числом — перевод верный.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Обратный перевод</h2></div>
+        <div class="prose">
+          <p>Чтобы перевести число из двоичной системы в десятичную, умножай каждую цифру на вес её разряда и складывай результаты. Так 10010₂ = 1·16 + 0·8 + 0·4 + 1·2 + 0·1 = 18₁₀.</p>
+        </div>
+        <div class="quiz" data-selfcheck data-answer="b" data-explanation="1101₂ = 8 + 4 + 1 = 13.">
+          <p class="quiz__question">Какое десятичное число соответствует 1101₂?</p>
+          <div class="quiz__options">
+            <label class="quiz__option"><input type="radio" name="q-binary-page" value="a"> 11</label>
+            <label class="quiz__option"><input type="radio" name="q-binary-page" value="b"> 13</label>
+            <label class="quiz__option"><input type="radio" name="q-binary-page" value="c"> 15</label>
+          </div>
+          <button class="btn btn--primary btn--sm" type="button" data-check>Проверить</button>
+          <p class="quiz__feedback" data-feedback hidden></p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Биты и байты</h2></div>
+        <div class="prose">
+          <p><strong>Байт</strong> состоит из 8 битов и может хранить число от 0 до 255. Одного байта хватает, чтобы закодировать одну букву в простой кодировке. 1024 байта — килобайт, 1024 килобайта — мегабайт.</p>
+          <p>Существуют и другие применения битов: цвет пикселя задаётся тремя каналами (красный, зелёный, синий), каждый — от 0 до 255; битовые маски позволяют хранить несколько флагов в одном числе.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — кодировка цвета</summary>
+          <p>Цвет RGB(255, 128, 0) — это оранжевый. Найди в интерфейсе TECHNOVA акцентный цвет и сравни его с этим примером. Сколько различных значений может принимать один канал? Ответ: 256 — от 0 до 255 включительно.</p>
+        </details>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../practice.html#binary">Открыть тренажёр перевода чисел</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>
