@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" data-base="./" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О проекте — TECHNOVA</title>
+  <meta name="description" content="TECHNOVA — образовательный портал для учащихся 13–17 лет. Цели, аудитория, направления и технологии разработки.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="О проекте — TECHNOVA">
+  <meta property="og:description" content="Образовательная лаборатория для подростков.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>(function(){try{var t=localStorage.getItem("technova:theme");if(t!=='"dark"'&&t!=='"light"'){t=window.matchMedia("(prefers-color-scheme: dark)").matches?'"dark"':'"light"';}document.documentElement.setAttribute("data-theme",t.replace(/"/g,""));}catch(e){}})();</script>
+  <script src="js/storage.js" defer></script><script src="js/theme.js" defer></script>
+  <script src="js/components.js" defer></script><script src="js/navigation.js" defer></script>
+  <script src="data/search-index.js" defer></script><script src="js/search.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div data-component="header"></div>
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+        <ol><li><a href="index.html">Главная</a></li><li aria-current="page">О проекте</li></ol>
+      </nav>
+    </div>
+    <header class="page-head">
+      <div class="container">
+        <p class="eyebrow">О проекте</p>
+        <h1>TECHNOVA — образовательная лаборатория</h1>
+        <p class="page-head__lead">Современный образовательный портал о технологиях для учащихся 13–17 лет.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container grid grid--2">
+        <article class="card">
+          <h2 class="card__title">Аудитория</h2>
+          <p class="card__text">Учащиеся 13–17 лет, которые хотят понять цифровой мир и научиться создавать собственные технологические проекты.</p>
+        </article>
+        <article class="card">
+          <h2 class="card__title">Образовательные цели</h2>
+          <p class="card__text">Популяризация технологий, развитие алгоритмического мышления, интерес к робототехнике и ИИ, математическая грамотность.</p>
+        </article>
+        <article class="card">
+          <h2 class="card__title">Направления</h2>
+          <p class="card__text">Программирование, робототехника, искусственный интеллект и математика.</p>
+        </article>
+        <article class="card">
+          <h2 class="card__title">Технологии</h2>
+          <p class="card__text">HTML5, CSS3, JavaScript ES6+, SVG, LocalStorage. Без тяжёлых библиотек и серверной части.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+</body>
+</html>

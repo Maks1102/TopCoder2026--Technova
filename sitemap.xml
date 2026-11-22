@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Замените technova.example.org на реальный домен перед публикацией. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://technova.example.org/</loc><priority>1.0</priority></url>
+  <url><loc>https://technova.example.org/programming.html</loc><priority>0.9</priority></url>
+  <url><loc>https://technova.example.org/robotics.html</loc><priority>0.9</priority></url>
+  <url><loc>https://technova.example.org/ai.html</loc><priority>0.9</priority></url>
+  <url><loc>https://technova.example.org/mathematics.html</loc><priority>0.9</priority></url>
+  <url><loc>https://technova.example.org/practice.html</loc><priority>0.9</priority></url>
+  <url><loc>https://technova.example.org/about.html</loc><priority>0.7</priority></url>
+  <url><loc>https://technova.example.org/pages/python-basics.html</loc><priority>0.7</priority></url>
+  <url><loc>https://technova.example.org/pages/algorithms.html</loc><priority>0.7</priority></url>
+  <url><loc>https://technova.example.org/pages/arduino.html</loc><priority>0.7</priority></url>
+  <url><loc>https://technova.example.org/pages/neural-networks.html</loc><priority>0.7</priority></url>
+  <url><loc>https://technova.example.org/pages/binary.html</loc><priority>0.7</priority></url>
+</urlset>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru" data-base="./" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TECHNOVA — образовательный портал для учащихся 13–17 лет</title>
+  <meta name="description" content="TECHNOVA — образовательное пространство для подростков: программирование, робототехника, искусственный интеллект и математика с интерактивными тренажёрами.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TECHNOVA — будущее начинается с вопроса">
+  <meta property="og:description" content="Исследуй. Программируй. Создавай. Образовательный портал для учащихся 13–17 лет.">
+  <meta property="og:image" content="assets/icons/logo.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("technova:theme");
+        if (t !== '"dark"' && t !== '"light"') {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? '"dark"' : '"light"';
+        }
+        document.documentElement.setAttribute("data-theme", t.replace(/"/g, ""));
+      } catch (error) { /* тема по умолчанию — светлая */ }
+    })();
+  </script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/components.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="data/search-index.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container asymmetric">
+        <div>
+          <p class="eyebrow">Лаборатория TECHNOVA / 01</p>
+          <h1 class="hero__title" id="hero-title">Будущее начинается с вопроса</h1>
+          <p class="hero__lead">
+            <strong>Исследуй. Программируй. Создавай.</strong><br>
+            TECHNOVA — образовательное пространство для подростков, которые хотят понять,
+            как устроен цифровой мир, и научиться создавать собственные технологические проекты.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#directions">Выбрать направление</a>
+            <a class="btn btn--outline" href="practice.html">Открыть практикум</a>
+          </div>
+        </div>
+        <div class="schematic" role="img" aria-label="Схема робототехнического устройства">
+          <span class="schematic__label schematic__label--top">LAB / 01 — ROBOTICS UNIT</span>
+          <span class="schematic__core">CONTROL UNIT</span>
+          <span class="schematic__label schematic__label--bottom">TECHNOVA · 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="directions" aria-labelledby="directions-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Направления</p>
+          <h2 id="directions-title">Выбери свою лабораторию</h2>
+          <p>Четыре дисциплины, из которых складывается современный технологический мир.</p>
+        </div>
+        <div class="grid grid--4">
+          <article class="card card--interactive">
+            <span class="card__index">01 / CODE</span>
+            <h3 class="card__title">Программирование</h3>
+            <p class="card__text">Алгоритмы и язык Python: от первой программы до собственных проектов.</p>
+            <a class="card__link" href="programming.html">Изучать →</a>
+          </article>
+          <article class="card card--interactive">
+            <span class="card__index">02 / MECH</span>
+            <h3 class="card__title">Робототехника</h3>
+            <p class="card__text">От идеи до работающего механизма: датчики, моторы и микроконтроллеры.</p>
+            <a class="card__link" href="robotics.html">Изучать →</a>
+          </article>
+          <article class="card card--interactive">
+            <span class="card__index">03 / NEURO</span>
+            <h3 class="card__title">Искусственный интеллект</h3>
+            <p class="card__text">Как научить компьютер распознавать изображения и находить закономерности.</p>
+            <a class="card__link" href="ai.html">Изучать →</a>
+          </article>
+          <article class="card card--interactive">
+            <span class="card__index">04 / LOGIC</span>
+            <h3 class="card__title">Математика</h3>
+            <p class="card__text">Логика, системы счисления и вероятность — основа цифрового мира.</p>
+            <a class="card__link" href="mathematics.html">Изучать →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Библиотека</p>
+          <h2 id="library-title">Технологии вокруг нас</h2>
+          <p>Научно-популярные материалы, которые объясняют привычные вещи понятным языком.</p>
+        </div>
+        <div class="grid grid--2">
+          <article class="card">
+            <span class="card__index">ARTICLE / 01</span>
+            <h3 class="card__title">Как компьютер хранит информацию?</h3>
+            <p class="card__text">Разбираемся, почему всё вокруг сводится к нулям и единицам.</p>
+            <a class="card__link" href="pages/binary.html">Читать →</a>
+          </article>
+          <article class="card">
+            <span class="card__index">ARTICLE / 02</span>
+            <h3 class="card__title">Как нейросеть распознаёт изображения?</h3>
+            <p class="card__text">От пикселей до ответа: путь сигнала внутри сети.</p>
+            <a class="card__link" href="pages/neural-networks.html">Читать →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="project-title">
+      <div class="container asymmetric">
+        <div>
+          <p class="eyebrow">Твой первый проект</p>
+          <h2 id="project-title">Умная система освещения</h2>
+          <p>Цель, компоненты, принцип работы и ожидаемый результат — всё, чтобы собрать первый проект.</p>
+          <a class="btn btn--accent" href="practice.html">Начать исследование</a>
+        </div>
+        <div class="schematic" role="img" aria-label="Схема умной системы освещения">
+          <span class="schematic__label schematic__label--top">PROJECT / SMART LIGHT</span>
+          <span class="schematic__core">SENSOR → CONTROLLER → LED</span>
+          <span class="schematic__label schematic__label--bottom">TECHNOVA · 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+</body>
+</html>

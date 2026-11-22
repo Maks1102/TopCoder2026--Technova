@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru" data-base="./" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум — TECHNOVA</title>
+  <meta name="description" content="Интерактивные тренажёры: перевод чисел, тест по Python, викторина по робототехнике, логические задачи и поиск ошибок в алгоритме.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Практикум — TECHNOVA">
+  <meta property="og:description" content="Знания в действии: проверь себя на интерактивных тренажёрах.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script>(function(){try{var t=localStorage.getItem("technova:theme");if(t!=='"dark"'&&t!=='"light"'){t=window.matchMedia("(prefers-color-scheme: dark)").matches?'"dark"':'"light"';}document.documentElement.setAttribute("data-theme",t.replace(/"/g,""));}catch(e){}})();</script>
+  <script src="js/storage.js" defer></script><script src="js/theme.js" defer></script>
+  <script src="js/components.js" defer></script><script src="js/navigation.js" defer></script>
+  <script src="data/search-index.js" defer></script><script src="js/search.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div data-component="header"></div>
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+        <ol><li><a href="index.html">Главная</a></li><li aria-current="page">Практикум</li></ol>
+      </nav>
+    </div>
+    <header class="page-head">
+      <div class="container">
+        <p class="eyebrow">Интерактив / Lab</p>
+        <h1>Знания в действии</h1>
+        <p class="page-head__lead">Проверь себя: перевод чисел, тесты, викторины и задачи на логику.</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container">
+        <div class="section__head"><h2>Доступные тренажёры</h2><p>Результаты сохраняются в браузере после перезагрузки страницы.</p></div>
+        <div class="grid grid--2">
+          <article class="card card--interactive"><span class="card__index">01 / BINARY</span><h3 class="card__title">Перевод чисел</h3><p class="card__text">Десятичное число → двоичная система с пошаговым объяснением.</p><span class="level level--basic">Базовый</span></article>
+          <article class="card card--interactive"><span class="card__index">02 / PYTHON</span><h3 class="card__title">Тест по Python</h3><p class="card__text">Минимум 10 вопросов с объяснением ошибок.</p><span class="level level--basic">Базовый</span></article>
+          <article class="card card--interactive"><span class="card__index">03 / ROBOTICS</span><h3 class="card__title">Викторина по робототехнике</h3><p class="card__text">Датчики, микроконтроллеры и исполнительные устройства.</p><span class="level level--basic">Базовый</span></article>
+          <article class="card card--interactive"><span class="card__index">04 / LOGIC</span><h3 class="card__title">Логические задачи</h3><p class="card__text">Минимум 5 задач с подсказками и разбором решения.</p><span class="level level--advanced">Продвинутый</span></article>
+          <article class="card card--interactive"><span class="card__index">05 / DEBUG</span><h3 class="card__title">Найди ошибку в алгоритме</h3><p class="card__text">Логические и синтаксические ошибки во фрагментах кода.</p><span class="level level--advanced">Продвинутый</span></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+</body>
+</html>

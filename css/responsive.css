@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Адаптивность: mobile 320–767, tablet 768–1023, desktop 1024–1439, large 1440+
+   ========================================================================== */
+
+/* Large desktop */
+@media (min-width: 1440px) {
+  :root { --container: 1280px; }
+}
+
+/* Desktop / Tablet */
+@media (max-width: 1023px) {
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: var(--space-3) var(--space-5) var(--space-5);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .nav.is-open { display: flex; }
+
+  .nav__link,
+  .nav__dropdown > summary {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav__link::after { display: none; }
+
+  .nav__dropdown-panel {
+    position: static;
+    transform: none;
+    min-width: 0;
+    margin-bottom: var(--space-2);
+    border: 0;
+    box-shadow: none;
+    background: var(--surface-alt);
+  }
+
+  .nav-toggle { display: inline-grid; }
+
+  .header__inner { gap: var(--space-3); }
+  .nav__actions { margin-left: auto; }
+
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .asymmetric { grid-template-columns: 1fr; }
+}
+
+/* Tablet / Mobile */
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+
+  .container { width: min(100% - 2 * var(--space-4), var(--container)); }
+
+  .section { padding-block: var(--space-8); }
+
+  .grid--2,
+  .grid--3,
+  .grid--4 { grid-template-columns: 1fr; }
+
+  .logo__text { font-size: 0.95rem; }
+
+  .footer__grid { grid-template-columns: 1fr; gap: var(--space-6); }
+
+  .footer__bottom { flex-direction: column; }
+
+  .page-head__lead,
+  .hero__lead { font-size: var(--text-base); }
+}
+
+/* Small mobile */
+@media (max-width: 400px) {
+  .logo img { width: 30px; height: 30px; }
+  .logo__text { letter-spacing: 0.08em; }
+  .btn { width: 100%; }
+  .icon-button { width: 38px; height: 38px; }
+}

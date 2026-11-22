@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Дизайн-система TECHNOVA
+   Единый источник цветов, типографики, отступов и прочих токенов.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Палитра — светлая тема */
+  --bg: #F4F2EC;
+  --surface: #FFFFFF;
+  --surface-alt: #FBF9F4;
+  --primary: #2857A4;
+  --primary-strong: #1D427F;
+  --primary-soft: #E8EEF8;
+  --text: #202832;
+  --text-muted: #747A80;
+  --accent: #D47A42;
+  --accent-soft: #F8E7D8;
+  --border: #DCD9D0;
+  --success: #2F7D5B;
+  --success-soft: #E4F1EA;
+  --danger: #B4453C;
+  --danger-soft: #F7E5E3;
+
+  /* Тени */
+  --shadow-sm: 0 4px 14px rgba(32, 40, 50, 0.06);
+  --shadow: 0 12px 32px rgba(32, 40, 50, 0.08);
+  --shadow-lg: 0 24px 64px rgba(32, 40, 50, 0.12);
+
+  /* Скругления */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Шрифты */
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Типографическая шкала */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.82rem);
+  --text-sm: clamp(0.85rem, 0.82rem + 0.18vw, 0.94rem);
+  --text-base: clamp(0.96rem, 0.93rem + 0.2vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1.03rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.5vw, 2.6rem);
+  --text-3xl: clamp(2.3rem, 1.7rem + 3vw, 4.1rem);
+
+  /* Отступы */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 7rem;
+
+  /* Раскладка */
+  --container: 1200px;
+  --header-h: 72px;
+  --z-header: 100;
+  --z-overlay: 200;
+
+  /* Движение */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t: 220ms;
+  --t-slow: 420ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #171B22;
+  --surface: #222833;
+  --surface-alt: #1D222B;
+  --primary: #729BE0;
+  --primary-strong: #9CB9EE;
+  --primary-soft: #26344B;
+  --text: #F0F1F3;
+  --text-muted: #A4AAB3;
+  --accent: #E0955D;
+  --accent-soft: #3A2C22;
+  --border: #363D49;
+  --success: #6CC39A;
+  --success-soft: #22372E;
+  --danger: #E4827A;
+  --danger-soft: #3D2726;
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t: 0ms;
+    --t-slow: 0ms;
+  }
+}

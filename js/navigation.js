@@ -1,0 +1,77 @@
+/**
+ * TECHNOVA / navigation.js
+ * Мобильное меню, активный раздел и компактная шапка при прокрутке.
+ */
+(function () {
+  "use strict";
+
+  function initMobileMenu() {
+    var toggle = document.querySelector("[data-nav-toggle]");
+    var nav = document.getElementById("primary-nav");
+    if (!toggle || !nav) return;
+
+    function setOpen(open) {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+  }
+
+  function markActive() {
+    var file = window.location.pathname.split("/").pop() || "index.html";
+    var links = document.querySelectorAll(
+      ".nav__link[href], .nav__dropdown-panel a[href]"
+    );
+
+    links.forEach(function (link) {
+      var target = link.getAttribute("href").split("#")[0].split("/").pop();
+      if (target === file || (file === "" && target === "index.html")) {
+        link.setAttribute("aria-current", "page");
+        if (link.closest("details")) link.closest("details").open = true;
+      }
+    });
+  }
+
+  function compactHeader() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+
+    var update = function () {
+      header.classList.toggle("is-compact", window.scrollY > 12);
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  function init() {
+    initMobileMenu();
+    markActive();
+    compactHeader();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
