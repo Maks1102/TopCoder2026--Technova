@@ -40,6 +40,10 @@
 
     var binary = window.TechnovaStorage.get("practice:binary", { count: 0 });
     var conversions = binary.count || 0;
+    var lessons = window.TechnovaStorage.get("progress:lessons", {});
+    var completedLessons = Object.keys(lessons).filter(function (key) {
+      return !!lessons[key];
+    }).length;
 
     var percent = totalPossible ? Math.round((totalBest / totalPossible) * 100) : 0;
 
@@ -62,6 +66,7 @@
     stats.innerHTML =
       "<span>Пройдено тренажёров: <b>" + completed + " / " + tools.length + "</b></span>" +
       "<span>Лучший балл: <b>" + totalBest + " / " + totalPossible + "</b></span>" +
+      "<span>Пройдено материалов: <b>" + completedLessons + "</b></span>" +
       "<span>Переводов выполнено: <b>" + conversions + "</b></span>";
     root.appendChild(stats);
   });

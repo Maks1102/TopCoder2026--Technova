@@ -46,6 +46,13 @@
       "</nav>" +
 
       '<div class="nav__actions">' +
+        '<button class="icon-button" type="button" data-search-toggle ' +
+          'aria-label="Открыть поиск по сайту">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" ' +
+            'stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+            '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>' +
+          "</svg>" +
+        "</button>" +
         '<button class="icon-button theme-toggle" type="button" data-theme-toggle ' +
           'aria-pressed="false" aria-label="Включить тёмную тему">' +
           '<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" ' +
@@ -117,8 +124,32 @@
     });
   }
 
+  var searchOverlay =
+    '<div class="search-overlay" data-search-overlay hidden>' +
+      '<div class="search-overlay__panel" role="dialog" aria-modal="true" ' +
+        'aria-labelledby="search-title">' +
+        '<div class="search-overlay__head">' +
+          '<h2 id="search-title">Поиск по TECHNOVA</h2>' +
+          '<button class="icon-button" type="button" data-search-close ' +
+            'aria-label="Закрыть поиск">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" ' +
+              'stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+              '<path d="M6 6l12 12M18 6L6 18"/></svg>' +
+          "</button>" +
+        "</div>" +
+        '<form class="search__form" data-search-form role="search">' +
+          '<label class="visually-hidden" for="site-search">Поисковый запрос</label>' +
+          '<input id="site-search" type="search" autocomplete="off" ' +
+            'placeholder="Например: нейронные сети или датчики">' +
+        "</form>" +
+        '<div class="search__output" data-search-output></div>' +
+        '<p class="search__hint">Статьи, направления, задания и термины.</p>' +
+      "</div>" +
+    "</div>";
+
   mount("header", header);
   mount("footer", footer);
+  document.body.insertAdjacentHTML("beforeend", searchOverlay);
 
   document.dispatchEvent(new CustomEvent("technova:components", {
     detail: { base: base }
