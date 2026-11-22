@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t d">
+  <title id="t">Схема искусственного нейрона</title>
+  <desc id="d">Три входа с весами складываются, проходят через функцию активации и дают один выход.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#DCD9D0" stroke-width="1" opacity=".7"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2857A4"/>
+    </marker>
+  </defs>
+  <rect x=".5" y=".5" width="639" height="299" rx="14" fill="#F4F2EC" stroke="#DCD9D0"/>
+  <rect x="1" y="1" width="638" height="298" rx="14" fill="url(#grid)"/>
+  <text x="28" y="36" font-family="monospace" font-size="12" letter-spacing="2" fill="#2857A4">NEURON / PERCEPTRON</text>
+  <path d="M28 46h180" stroke="#D47A42" stroke-width="2"/>
+
+  <!-- Входы -->
+  <g font-family="monospace" font-size="13" fill="#2857A4" text-anchor="middle">
+    <circle cx="80" cy="90" r="17" fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5"/><text x="80" y="95">x₁</text>
+    <circle cx="80" cy="150" r="17" fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5"/><text x="80" y="155">x₂</text>
+    <circle cx="80" cy="210" r="17" fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5"/><text x="80" y="215">x₃</text>
+  </g>
+  <g fill="#747A80" font-family="monospace" font-size="11" text-anchor="middle">
+    <text x="80" y="72">ВХОДЫ</text>
+  </g>
+
+  <!-- Веса и линии -->
+  <g stroke="#2857A4" stroke-width="2" marker-end="url(#arr)" fill="none">
+    <path d="M100 90L246 138"/><path d="M100 150L246 150"/><path d="M100 210L246 162"/>
+  </g>
+  <g fill="#D47A42" font-family="monospace" font-size="13">
+    <text x="158" y="112">w₁</text><text x="158" y="140">w₂</text><text x="158" y="196">w₃</text>
+  </g>
+
+  <!-- Сумма -->
+  <circle cx="284" cy="150" r="34" fill="#FFFFFF" stroke="#2857A4" stroke-width="3"/>
+  <text x="284" y="158" font-family="monospace" font-size="22" fill="#2857A4" text-anchor="middle">Σ</text>
+  <text x="284" y="206" font-family="monospace" font-size="11" fill="#747A80" text-anchor="middle">ВЗВЕШЕННАЯ СУММА</text>
+
+  <!-- Активация -->
+  <path d="M320 150h50" stroke="#2857A4" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="374" y="118" width="92" height="64" rx="8" fill="#E8EEF8" stroke="#2857A4" stroke-width="2.5"/>
+  <text x="420" y="157" font-family="monospace" font-size="18" fill="#2857A4" text-anchor="middle">f(x)</text>
+  <text x="420" y="206" font-family="monospace" font-size="11" fill="#747A80" text-anchor="middle">АКТИВАЦИЯ</text>
+
+  <!-- Выход -->
+  <path d="M468 150h72" stroke="#D47A42" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="568" cy="150" r="22" fill="#D47A42"/>
+  <text x="568" y="157" font-family="monospace" font-size="16" fill="#FFFFFF" text-anchor="middle">y</text>
+  <text x="568" y="196" font-family="monospace" font-size="11" fill="#747A80" text-anchor="middle">ВЫХОД</text>
+
+  <path d="M28 248h584" stroke="#DCD9D0"/>
+  <text x="28" y="270" font-family="monospace" font-size="11" fill="#747A80">y = f(w₁x₁ + w₂x₂ + w₃x₃ + b)</text>
+  <text x="470" y="270" font-family="monospace" font-size="11" fill="#747A80">FIG. 05</text>
+</svg>

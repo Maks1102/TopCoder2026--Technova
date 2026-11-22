@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Нейронные сети — TECHNOVA</title>
-  <meta name="description" content="Как устроены нейронные сети и почему они решают задачи распознавания.">
+  <meta name="description" content="Как устроен искусственный нейрон, что такое слои и как сеть учится на примерах.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Нейронные сети — TECHNOVA">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -36,23 +36,85 @@
       <div class="container">
         <p class="eyebrow">Учебный материал / Продвинутый</p>
         <h1>Нейронные сети</h1>
-        <p class="page-head__lead">От искусственного нейрона к сети, которая распознаёт изображения.</p>
+        <p class="page-head__lead">От искусственного нейрона до сети, которая находит закономерности в данных.</p>
         <p><span class="level level--advanced">Продвинутый</span></p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Содержание материала</h2></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Искусственный нейрон</h3></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Слои сети</h3></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Обучение на примерах</h3></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Распознавание изображений</h3></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Ограничения метода</h3></article>
+
+    <div class="container">
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>От нейрона к сети</h2></div>
+        <div class="prose">
+          <p>Нейронная сеть — это математическая модель, вдохновлённая работой мозга. Она состоит из множества простых вычислительных элементов — <strong>искусственных нейронов</strong>, соединённых между собой. Каждое соединение имеет <strong>вес</strong>, который определяет, насколько важен сигнал.</p>
+          <p>Сеть не запоминает ответы наизусть. Она подстраивает веса так, чтобы на обучающих примерах выдавать правильный результат, а затем применяет найденные правила к новым данным.</p>
         </div>
-        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../ai.html">Вернуться в раздел</a></p>
-      </div>
-    </section>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Искусственный нейрон</h2></div>
+        <div class="prose">
+          <p>Нейрон получает входные числа <code>x₁, x₂, x₃</code>, умножает каждое на свой вес <code>w</code>, складывает их и добавляет смещение <code>b</code>. Полученная сумма проходит через <strong>функцию активации</strong> <code>f</code> — и появляется выход <code>y</code>.</p>
+        </div>
+        <figure class="figure reveal">
+          <img src="../assets/illustrations/perceptron.svg" alt="Схема нейрона: взвешенные входы суммируются и проходят через функцию активации" width="640" height="300" loading="lazy">
+          <figcaption class="figure__caption">Рис. 05 — устройство искусственного нейрона</figcaption>
+        </figure>
+        <div class="note">
+          <p class="note__title">Формула</p>
+          <p><code>y = f(w₁x₁ + w₂x₂ + w₃x₃ + b)</code>. Веса и смещение — это и есть «знания» модели, которые меняются в процессе обучения.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Слои и путь сигнала</h2></div>
+        <div class="prose">
+          <p>Нейроны объединяют в слои. <strong>Входной слой</strong> принимает данные, <strong>скрытые слои</strong> выделяют признаки, <strong>выходной слой</strong> выдаёт ответ. Сигнал проходит через сеть слева направо — это называется прямым проходом.</p>
+        </div>
+        <figure class="figure reveal">
+          <img src="../assets/illustrations/neural-network.svg" alt="Сеть из трёх слоёв, один путь выделен оранжевым" width="640" height="380" loading="lazy">
+          <figcaption class="figure__caption">Рис. 06 — путь сигнала через сеть</figcaption>
+        </figure>
+        <p>Оранжевым выделён один возможный путь: вход → скрытый нейрон → выход «да». На самом деле сигналы идут по всем связям одновременно, и каждый нейрон влияет на результат в своей степени.</p>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Как сеть учится</h2></div>
+        <div class="prose">
+          <ol>
+            <li>Подаём на вход обучающий пример и смотрим, что ответила сеть.</li>
+            <li>Сравниваем ответ с правильным и считаем <strong>ошибку</strong>.</li>
+            <li>Немного меняем веса тех нейронов, которые сильнее повлияли на ошибку.</li>
+            <li>Повторяем тысячи раз, пока ошибка не станет достаточно маленькой.</li>
+          </ol>
+          <p>Этот процесс называется <strong>обучением с учителем</strong>, а способ подстройки весов по ошибке — градиентным спуском. Важно проверять сеть на данных, которых она не видела при обучении: иначе можно получить модель, которая «зазубрила» примеры, но не умеет обобщать.</p>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — представить обучение</summary>
+          <p>Представь, что сеть учится отличать круги от квадратов. Что будет считаться «ошибкой»? Как изменятся веса, если сеть перепутала круг и квадрат? Опиши своими словами цепочку из четырёх шагов.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Распознавание изображений</h2></div>
+        <div class="prose">
+          <p>Для сети изображение — это массив чисел яркости пикселей. Первые слои учатся замечать простые закономерности: границы и линии. Следующие слои собирают из них формы, а последние — целые объекты.</p>
+          <p>На выходе сеть выдаёт вероятности классов. Например, «кошка — 0,87; собака — 0,09». Чем выше вероятность, тем увереннее ответ — но это всё равно оценка, а не абсолютная истина.</p>
+        </div>
+        <div class="note">
+          <p class="note__title">Почему нужны разные данные</p>
+          <p>Если сеть видела только фотографии кошек при дневном свете, она может ошибаться на ночных снимках. Разнообразие обучающих данных так же важно, как их количество.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal">
+        <div class="lesson__head"><span class="lesson__num">06</span><h2>Ограничения и ответственность</h2></div>
+        <div class="prose">
+          <p>Сеть может ошибаться, быть чувствительной к маленьким изменениям входных данных и воспроизводить предвзятость из обучающей выборки. Даже понимая устройство нейрона, трудно объяснить, почему именно так ответила большая сеть — эту проблему называют «чёрным ящиком».</p>
+          <p>Поэтому результаты ИИ проверяют люди, а в важных сферах — медицине, праве, управлении — решение всегда остаётся за человеком.</p>
+        </div>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="../ai.html">Вернуться к разделу «Искусственный интеллект»</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

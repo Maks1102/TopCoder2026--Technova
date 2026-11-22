@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Искусственный интеллект — TECHNOVA</title>
-  <meta name="description" content="Понятное введение в ИИ: машинное обучение, нейронные сети и ограничения технологий.">
+  <meta name="description" content="Понятное введение в ИИ: машинное обучение, нейронные сети, распознавание изображений и ответственное использование технологий.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Искусственный интеллект — TECHNOVA">
   <meta property="og:description" content="Как научить компьютер думать?">
@@ -37,23 +37,121 @@
       <div class="container">
         <p class="eyebrow">Направление 03 / Neuro</p>
         <h1>Как научить компьютер думать?</h1>
-        <p class="page-head__lead">Без необоснованных обещаний — только понятные объяснения того, как работает ИИ.</p>
+        <p class="page-head__lead">Без магии и необоснованных обещаний: разбираемся, что умеет ИИ, а что — нет.</p>
       </div>
     </header>
-    <section class="section">
-      <div class="container">
-        <div class="section__head"><h2>Программа раздела</h2><p>От машинного обучения до ответственного использования.</p></div>
-        <div class="grid grid--2">
-          <article class="card reveal"><span class="card__index">01</span><h3 class="card__title">Что такое искусственный интеллект?</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">02</span><h3 class="card__title">Машинное обучение</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">03</span><h3 class="card__title">Нейронные сети</h3><span class="level level--advanced">Продвинутый</span><a class="card__link" href="pages/neural-networks.html">Открыть материал →</a></article>
-          <article class="card reveal"><span class="card__index">04</span><h3 class="card__title">Распознавание изображений</h3><span class="level level--advanced">Продвинутый</span></article>
-          <article class="card reveal"><span class="card__index">05</span><h3 class="card__title">Применение ИИ</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">06</span><h3 class="card__title">Возможности и ограничения</h3><span class="level level--basic">Базовый</span></article>
-          <article class="card reveal"><span class="card__index">07</span><h3 class="card__title">Ответственное использование технологий</h3><span class="level level--basic">Базовый</span></article>
+
+    <div class="container">
+      <nav class="lesson-nav" aria-label="Содержание раздела">
+        <a href="#intro">Что такое ИИ</a><a href="#ml">Машинное обучение</a><a href="#networks">Нейронные сети</a>
+        <a href="#vision">Зрение</a><a href="#use">Применение</a><a href="#limits">Ограничения</a>
+        <a href="#responsible">Ответственность</a>
+      </nav>
+
+      <section class="lesson reveal" id="intro">
+        <div class="lesson__head"><span class="lesson__num">01</span><h2>Что такое искусственный интеллект?</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Искусственный интеллект (ИИ)</strong> — это область информатики, которая создаёт системы, выполняющие задачи, раньше требовавшие человеческого интеллекта: распознавать речь и изображения, находить закономерности в данных, составлять тексты и помогать принимать решения.</p>
+          <p>Современный ИИ — это математические модели и большие объёмы данных. У него нет сознания, чувств и намерений. Он не «думает» как человек, а находит статистические закономерности и выдаёт наиболее вероятный ответ.</p>
         </div>
-      </div>
-    </section>
+        <div class="note">
+          <p class="note__title">Как это понимать</p>
+          <p>Если модель написала стихотворение, это не значит, что она «переживала». Она выучила связи между словами на множестве примеров и собрала новую последовательность по этим правилам.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="ml">
+        <div class="lesson__head"><span class="lesson__num">02</span><h2>Машинное обучение</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p>Обычную программу человек пишет сам: «если выполняется условие — сделай то-то». При <strong>машинном обучении</strong> правила не прописывают вручную — модель выявляет их по примерам.</p>
+          <p>Например, чтобы научить систему отличать спам, ей показывают тысячи писем с пометками «спам» и «не спам». Она находит признаки (подозрительные ссылки, определённые слова) и затем применяет их к новым письмам.</p>
+        </div>
+        <div class="flow" aria-label="Этапы машинного обучения">
+          <span class="flow__step">ДАННЫЕ</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ОБУЧЕНИЕ</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ПРОВЕРКА</span><span class="flow__arrow">→</span>
+          <span class="flow__step">ОТВЕТ</span>
+        </div>
+        <p>Основные подходы: <strong>с учителем</strong> (есть правильные ответы), <strong>без учителя</strong> (модель ищет группы похожих объектов сама) и <strong>с подкреплением</strong> (модель учится на награде за правильные действия).</p>
+        <details class="exercise">
+          <summary>Практическое задание — придумай признаки</summary>
+          <p>Как машина может понять, что фотография делает акцент на кошке? Предложи 3 признака: например, форма ушей, наличие усов, текстура шерсти. Это упрощённая модель того, что ищут реальные алгоритмы.</p>
+        </details>
+      </section>
+
+      <section class="lesson reveal" id="networks">
+        <div class="lesson__head"><span class="lesson__num">03</span><h2>Нейронные сети</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p><strong>Нейронная сеть</strong> — это набор связанных искусственных нейронов. Каждый нейрон получает числа на входе, умножает их на веса, складывает результат и пропускает через функцию активации. Обучение заключается в подборе весов, чтобы ответы сети совпадали с правильными.</p>
+          <p>Слои делятся на входной, скрытые и выходной. Чем больше слоёв, тем сложнее закономерности может выучить сеть — но и тем больше данных и вычислений она требует.</p>
+        </div>
+        <figure class="figure reveal">
+          <img src="assets/illustrations/perceptron.svg" alt="Схема искусственного нейрона: взвешенные входы, суммирование, функция активации и выход" width="640" height="300" loading="lazy">
+          <figcaption class="figure__caption">Рис. 05 — искусственный нейрон</figcaption>
+        </figure>
+        <figure class="figure reveal">
+          <img src="assets/illustrations/neural-network.svg" alt="Нейронная сеть с входным, скрытым и выходным слоями, оранжевым выделен путь сигнала" width="640" height="380" loading="lazy">
+          <figcaption class="figure__caption">Рис. 06 — путь сигнала через сеть</figcaption>
+        </figure>
+        <p><a href="pages/neural-networks.html">Подробный материал о нейронных сетях →</a></p>
+      </section>
+
+      <section class="lesson reveal" id="vision">
+        <div class="lesson__head"><span class="lesson__num">04</span><h2>Распознавание изображений</h2><span class="level level--advanced">Продвинутый</span></div>
+        <div class="prose">
+          <p>Для компьютера изображение — это таблица чисел: яркость и цвет каждого пикселя. Модель постепенно выделяет всё более сложные признаки: сначала линии и границы, затем углы и формы, наконец — части объектов.</p>
+          <p>На выходе сеть выдаёт не «уверенность» в человеческом смысле, а вероятностное распределение: например, «кошка — 0,87; собака — 0,09; другое — 0,04». Поэтому важно проверять результаты, особенно в важных случаях.</p>
+        </div>
+        <div class="note">
+          <p class="note__title">Почему модели ошибаются</p>
+          <p>Если в обучающих данных было мало зимних фотографий, модель может плохо распознавать объекты в снегу. Качество данных напрямую определяет качество ответов.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="use">
+        <div class="lesson__head"><span class="lesson__num">05</span><h2>Применение ИИ</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <ul>
+            <li><strong>Медицина.</strong> Алгоритмы помогают врачу заметить подозрительные участки на снимках — но окончательное решение остаётся за специалистом.</li>
+            <li><strong>Транспорт.</strong> Системы технического зрения распознают дорожные знаки и разметку, помогая водителю и беспилотным прототипам.</li>
+            <li><strong>Почта и сайты.</strong> Фильтры спама, рекомендации материалов, поиск по изображениям.</li>
+            <li><strong>Робототехника.</strong> Робот определяет положение предметов и выбирает действие на основе показаний датчиков.</li>
+            <li><strong>Творчество и учёба.</strong> Генерация текстов, перевод, помощь с объяснениями — при обязательной проверке человеком.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="limits">
+        <div class="lesson__head"><span class="lesson__num">06</span><h2>Возможности и ограничения</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p><strong>Хорошо получается:</strong> однотипные задачи с большим количеством примеров — классификация, поиск закономерностей, распознавание речи и изображений, быстрая обработка информации.</p>
+          <p><strong>Сложно даётся:</strong> здравый смысл, понимание причин и следствий, новые нестандартные ситуации, этические решения и проверка собственных ошибок. Модель может уверенно выдавать неверный ответ — это называют «галлюцинацией».</p>
+        </div>
+        <div class="note">
+          <p class="note__title">Главное ограничение</p>
+          <p>ИИ учится на данных, созданных людьми. Если в них есть предвзятость или ошибки, модель может воспроизвести и усилить их. Поэтому результат всегда нужно оценивать критически.</p>
+        </div>
+      </section>
+
+      <section class="lesson reveal" id="responsible">
+        <div class="lesson__head"><span class="lesson__num">07</span><h2>Ответственное использование</h2><span class="level level--basic">Базовый</span></div>
+        <div class="prose">
+          <p>ИИ — инструмент, а не авторитет. Несколько простых правил:</p>
+          <ul>
+            <li>Проверяй важные факты и решения, даже если ответ кажется убедительным.</li>
+            <li>Не передавай моделям личные данные и чужую конфиденциальную информацию.</li>
+            <li>Указывай, если текст или изображение созданы с помощью ИИ, когда это важно.</li>
+            <li>Помни, что ответ модели не заменяет мнение врача, учителя или другого специалиста.</li>
+            <li>Не используй ИИ для обхода правил, обмана или причинения вреда другим людям.</li>
+          </ul>
+        </div>
+        <details class="exercise">
+          <summary>Практическое задание — критическая проверка</summary>
+          <p>Попроси языковую модель объяснить историческое событие, которое ты хорошо знаешь. Сравни ответ с учебником и выпиши 2 неточности или упущения. Сделай вывод: где нужна проверка?</p>
+        </details>
+        <p style="margin-top: var(--space-6)"><a class="btn btn--outline" href="index.html">Вернуться на главную</a></p>
+      </section>
+    </div>
   </main>
   <div data-component="footer"></div>
 </body>

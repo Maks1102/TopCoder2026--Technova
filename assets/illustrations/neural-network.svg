@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t d">
+  <title id="t">Нейронная сеть с тремя слоями</title>
+  <desc id="d">Три входных нейрона, четыре нейрона скрытого слоя и два выходных; один путь выделен оранжевым.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#DCD9D0" stroke-width="1" opacity=".7"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="639" height="379" rx="14" fill="#F4F2EC" stroke="#DCD9D0"/>
+  <rect x="1" y="1" width="638" height="378" rx="14" fill="url(#grid)"/>
+  <text x="28" y="36" font-family="monospace" font-size="12" letter-spacing="2" fill="#2857A4">NETWORK / THREE LAYERS</text>
+  <path d="M28 46h200" stroke="#D47A42" stroke-width="2"/>
+
+  <!-- Связи -->
+  <g stroke="#2857A4" stroke-width="1.5" opacity=".45" fill="none">
+    <path d="M112 110L292 88M112 110L292 158M112 110L292 228M112 110L292 298"/>
+    <path d="M112 190L292 88M112 190L292 158M112 190L292 228M112 190L292 298"/>
+    <path d="M112 270L292 88M112 270L292 158M112 270L292 228M112 270L292 298"/>
+    <path d="M332 88L512 140M332 158L512 140M332 228L512 140M332 298L512 140"/>
+    <path d="M332 88L512 240M332 158L512 240M332 228L512 240M332 298L512 240"/>
+  </g>
+  <!-- Выделенный путь -->
+  <path d="M112 190L292 158L512 140" fill="none" stroke="#D47A42" stroke-width="3"/>
+
+  <!-- Входной слой -->
+  <g fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5">
+    <circle cx="112" cy="110" r="17"/><circle cx="112" cy="190" r="17"/><circle cx="112" cy="270" r="17"/>
+  </g>
+  <!-- Скрытый слой -->
+  <g fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5">
+    <circle cx="312" cy="88" r="19"/><circle cx="312" cy="158" r="19"/>
+    <circle cx="312" cy="228" r="19"/><circle cx="312" cy="298" r="19"/>
+  </g>
+  <circle cx="312" cy="158" r="19" fill="#D47A42" stroke="#D47A42"/>
+  <!-- Выходной слой -->
+  <circle cx="532" cy="140" r="22" fill="#D47A42"/>
+  <circle cx="532" cy="240" r="22" fill="#FFFFFF" stroke="#2857A4" stroke-width="2.5"/>
+
+  <g fill="#747A80" font-family="monospace" font-size="11" text-anchor="middle">
+    <text x="112" y="330">ВХОДНОЙ</text>
+    <text x="312" y="350">СКРЫТЫЙ СЛОЙ</text>
+    <text x="532" y="300">ВЫХОД</text>
+  </g>
+  <g fill="#2857A4" font-family="monospace" font-size="12" text-anchor="middle">
+    <text x="532" y="145">да</text>
+    <text x="532" y="245" fill="#2857A4">нет</text>
+  </g>
+  <path d="M28 362h584" stroke="#DCD9D0"/>
+  <text x="28" y="378" font-family="monospace" font-size="11" fill="#747A80">FIG. 06 — ПУТЬ СИГНАЛА ЧЕРЕЗ СЕТЬ</text>
+</svg>
