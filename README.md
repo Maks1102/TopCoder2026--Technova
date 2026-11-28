@@ -42,5 +42,19 @@ technova/
 
 Подробные требования — в `SPECIFICATION.md`, план работ — в `TODO.md`.
 
+## Запуск через Docker
+
+Статический сайт подаётся через nginx:
+
+```bash
+docker compose up -d --build
+```
+
+Сайт будет доступен по адресу `http://localhost:8080`. Порт можно изменить
+через переменную окружения `PORT`, например: `PORT=80 docker compose up -d`.
+
+Контейнер доступен по адресу `http://localhost` внутри сети Docker,
+Healthcheck проверяет главную страницу каждые 30 секунд.
+
 > Перед публикацией замените placeholder-домен `technova.example.org`
 > в `sitemap.xml` и `robots.txt` на реальный адрес сайта.

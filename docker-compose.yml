@@ -1,0 +1,13 @@
+services:
+  technova:
+    build: .
+    image: technova:latest
+    container_name: technova
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
