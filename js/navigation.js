@@ -36,6 +36,25 @@
     });
   }
 
+  function initDropdown() {
+    var dropdowns = document.querySelectorAll(".nav__dropdown");
+    if (!dropdowns.length) return;
+
+    document.addEventListener("click", function (event) {
+      var summary = event.target.closest(".nav__dropdown > summary");
+      dropdowns.forEach(function (dropdown) {
+        if (summary && dropdown.contains(summary)) return;
+        if (!dropdown.contains(event.target)) dropdown.open = false;
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        dropdowns.forEach(function (dropdown) { dropdown.open = false; });
+      }
+    });
+  }
+
   function markActive() {
     var file = window.location.pathname.split("/").pop() || "index.html";
     var links = document.querySelectorAll(
@@ -65,6 +84,7 @@
 
   function init() {
     initMobileMenu();
+    initDropdown();
     markActive();
     compactHeader();
   }

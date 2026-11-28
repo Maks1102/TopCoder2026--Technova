@@ -107,20 +107,9 @@
 
 .nav__dropdown > summary::-webkit-details-marker { display: none; }
 
-.nav__dropdown > summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-left: 0.45em;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform var(--t) var(--ease);
-}
-
+/* Подчёркивание у «Направлений» — такое же, как у остальных пунктов меню */
 .nav__dropdown[open] > summary::after {
-  transform: translateY(1px) rotate(225deg);
-  color: var(--primary);
+  transform: scaleX(1);
 }
 
 .nav__dropdown-panel {
