@@ -42,7 +42,12 @@
 
     document.addEventListener("click", function (event) {
       var summary = event.target.closest(".nav__dropdown > summary");
+      var panelLink = event.target.closest(".nav__dropdown-panel a");
       dropdowns.forEach(function (dropdown) {
+        if (panelLink) {
+          dropdown.open = false;
+          return;
+        }
         if (summary && dropdown.contains(summary)) return;
         if (!dropdown.contains(event.target)) dropdown.open = false;
       });
@@ -65,7 +70,11 @@
       var target = link.getAttribute("href").split("#")[0].split("/").pop();
       if (target === file || (file === "" && target === "index.html")) {
         link.setAttribute("aria-current", "page");
-        if (link.closest("details")) link.closest("details").open = true;
+        var dropdown = link.closest("details");
+        if (dropdown) {
+          var summary = dropdown.querySelector("summary");
+          if (summary) summary.setAttribute("aria-current", "page");
+        }
       }
     });
   }
